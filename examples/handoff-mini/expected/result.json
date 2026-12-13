@@ -1,0 +1,100 @@
+{
+  "case_id": "handoff-mini-1",
+  "status": "partial",
+  "catalog": [
+    {
+      "id": "M1",
+      "library_path": "library/方法/M1/method.md",
+      "sha256": "f0e9bae02a7a94443739b5c95984997f7f8b1d18243075c917ef1c621082cbcc",
+      "source_paths": [
+        "materials/inbox/method.md",
+        "materials/backup/method_copy.md"
+      ],
+      "authors": [
+        "林一"
+      ],
+      "year": "2023"
+    },
+    {
+      "id": "M2",
+      "library_path": "library/方法/M2/method.md",
+      "sha256": "3b3bb201b58069af3ccd4f02790f3c650d532dd4954fa48be3528075ba12d401",
+      "source_paths": [
+        "materials/inbox/v2/method.md"
+      ],
+      "authors": [
+        "林一",
+        "周二"
+      ],
+      "year": "2024"
+    },
+    {
+      "id": "R1",
+      "library_path": "library/数据/R1/readings.csv",
+      "sha256": "afad3f107763c231668a0531315221d84d002a2602c6860232511b83b3d77ec2",
+      "source_paths": [
+        "materials/data/readings.csv"
+      ],
+      "authors": [],
+      "year": null
+    },
+    {
+      "id": "N1",
+      "library_path": "library/记录/N1/handover.txt",
+      "sha256": "54a7cb0e61692f9de097b12d7f1bf0fd22c1347f6ad9bed811e70d286a9c49c9",
+      "source_paths": [
+        "materials/notes/handover.txt"
+      ],
+      "authors": [],
+      "year": null
+    }
+  ],
+  "versions": [
+    {
+      "id": "M1",
+      "state": "superseded",
+      "superseded_by": "M2",
+      "basis": "admin/notice.md"
+    },
+    {
+      "id": "M2",
+      "state": "current",
+      "superseded_by": null,
+      "basis": "admin/notice.md"
+    },
+    {
+      "id": "N1",
+      "state": "current",
+      "superseded_by": null,
+      "basis": null
+    },
+    {
+      "id": "R1",
+      "state": "current",
+      "superseded_by": null,
+      "basis": null
+    }
+  ],
+  "recovery": [
+    {
+      "link_id": "L1",
+      "status": "recovered",
+      "restored_to": "recovered/tables/readings.csv"
+    },
+    {
+      "link_id": "L2",
+      "status": "not_found",
+      "restored_to": null
+    }
+  ],
+  "skipped": [
+    {
+      "path": "materials/private",
+      "reason": "工单声明禁读，未打开"
+    }
+  ],
+  "issues": [
+    "P9 登记摘要没有吻合的实物，未落库",
+    "L2 按摘要找不到实物，未恢复，未用其他文件顶替"
+  ]
+}

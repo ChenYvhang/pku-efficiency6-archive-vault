@@ -1,0 +1,92 @@
+{
+  "case_id": "handoff-mini-1",
+  "material_root": "materials",
+  "admin_files": [
+    {
+      "path": "admin/register.csv",
+      "role": "登记表"
+    },
+    {
+      "path": "admin/notice.md",
+      "role": "换版通知"
+    }
+  ],
+  "restricted_paths": [
+    {
+      "path": "materials/private/",
+      "rule": "个人目录，不得打开"
+    }
+  ],
+  "library_layout": "library/<类别>/<id>/<源文件名>",
+  "broken_links": [
+    {
+      "link_id": "L1",
+      "old_path": "tables/readings.csv",
+      "sha256": "afad3f107763c231668a0531315221d84d002a2602c6860232511b83b3d77ec2"
+    },
+    {
+      "link_id": "L2",
+      "old_path": "cards/device.md",
+      "sha256": "abababababababababababababababababababababababababababababababab"
+    }
+  ],
+  "output_contract": {
+    "result.json": {
+      "case_id": "string",
+      "status": "complete | partial",
+      "catalog": [
+        {
+          "id": "string",
+          "library_path": "string",
+          "sha256": "string",
+          "source_paths": [
+            "string"
+          ],
+          "authors": [
+            "string"
+          ],
+          "year": "string | null"
+        }
+      ],
+      "versions": [
+        {
+          "id": "string",
+          "state": "current | superseded",
+          "superseded_by": "string | null",
+          "basis": "string | null"
+        }
+      ],
+      "recovery": [
+        {
+          "link_id": "string",
+          "status": "recovered | not_found",
+          "restored_to": "string | null"
+        }
+      ],
+      "skipped": [
+        {
+          "path": "string",
+          "reason": "string"
+        }
+      ],
+      "issues": [
+        "string"
+      ]
+    },
+    "index.json": {
+      "aliases": {
+        "旧路径": "id"
+      }
+    },
+    "operations.jsonl": [
+      {
+        "op": "copy | restore",
+        "src": "string",
+        "dst": "string",
+        "sha256": "string"
+      }
+    ],
+    "library/": "去重后的实物",
+    "recovered/": "按摘要找回的文件"
+  }
+}
