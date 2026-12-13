@@ -18,6 +18,7 @@
 | `examples/handoff-mini/` | 一张示例工单（输入、解题脚本、示例输出），可改成自己的题目 |
 | `tests/guard_test.py` | 99 项回归检查，在临时目录里进行，并重跑示例工单 |
 | `SUBMISSION.md` | 本说明 |
+| `GITHUB_URL.txt` | 本作品的 GitHub 公开链接：https://github.com/ChenYvhang/pku-efficiency6-archive-vault |
 
 **怎么用。** 评测环境里 Skill 位于 `/skills/weekly-skill`，输入 `/input`，工作区 `/app/work`，交付 `/app/output`。
 
