@@ -156,7 +156,7 @@ origin = {new: {"path": p, "line": meta[old][1]} for old, new in MAP.items() if 
 
 ## 8. 维护
 
-- 版本号在 `vault.py` 的 `VERSION`。改动后跑 `python3 tests/guard_test.py`（近百项检查，含十四种契约形状，全部在临时目录里进行，并重跑 `examples/handoff-mini`）和 `python3 vault.py demo`，再用自己的工单和评分器回归。
+- 版本号在 `vault.py` 的 `VERSION`。改动后跑 `python3 tests/guard_test.py`（近百项检查，含十五种契约形状，全部在临时目录里进行，并重跑 `examples/handoff-mini`）和 `python3 vault.py demo`，再用自己的工单和评分器回归。
 - `examples/handoff-mini/` 可以当模板改成自己的题目：换掉 `input/`，改 `run.py`，把新结果存成 `expected/result.json`。
 - 行为约定的优先级：工单规则高于本手册，本手册高于工具默认值。
 - 新增能力前先在一份没见过的工单上，用同一输入对比「不用工具」和「用工具」的首次交付，再决定是否保留。

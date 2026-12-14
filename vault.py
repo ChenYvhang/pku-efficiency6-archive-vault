@@ -716,8 +716,9 @@ class Vault:
         if isinstance(spec, dict) and "result.json" in spec:
             extra = [k for k in spec if k != "result.json" and isinstance(k, str)]
             spec = spec["result.json"]
-        elif isinstance(top, dict):
-            for word in ("result_fields", "result", "result_json"):
+        if isinstance(top, dict):
+            # a contract that lists the files in one place and the result fields in another: the field list wins
+            for word in ("result_fields", "result_json_fields", "result", "result_json"):
                 if isinstance(top.get(word), (dict, list)):
                     spec = top[word]
                     break
