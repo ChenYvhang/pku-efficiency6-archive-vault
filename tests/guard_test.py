@@ -6,7 +6,7 @@ from unittest.mock import patch
 H = Path(__file__).resolve().parent
 PKG = Path(sys.argv[1]) if len(sys.argv) > 1 else H.parent
 sys.path.insert(0, str(PKG))
-from vault import (Vault, decode, demo, diff, digest, facts, fields, one, place, read, resolve, reverse, save, scope, seal, sha,
+from vault import (Vault, decode, demo, diff, digest, document, facts, fields, one, place, read, resolve, reverse, save, scope, seal, sha,
                    table, text, verify)
 
 passed = []
@@ -30,6 +30,71 @@ def rawzip(entries, enc="gbk"):
         central += struct.pack("<IHHHHHHIIIHHHHHII", 0x02014B50, 20, 20, 0, 0, 0, 0x5921, crc, len(data), len(data),
                                len(nb), 0, 0, 0, 0, 0x20, off) + nb
     return body + central + struct.pack("<IHHHHIIH", 0x06054B50, 0, 0, len(entries), len(entries), len(central), len(body), 0)
+
+
+def mkpdf(content, info=None, compress=False, objstm_info=False):
+    """A small, valid PDF built by hand: one page drawing `content` (bytes of a content stream)."""
+    import zlib as _z
+    objs = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>"]
+    data = _z.compress(content) if compress else content
+    objs.append(b"<< /Length %d%s >>\nstream\n" % (len(data), b" /Filter /FlateDecode" if compress else b"") + data + b"\nendstream")
+    objs.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    info_ref = b""
+    if info is not None:
+        if objstm_info:
+            body = b"%d 0 " % (len(objs) + 2) + info          # the info dictionary is the object after the stream itself
+            stm = _z.compress(body)
+            objs.append(b"<< /Type /ObjStm /N 1 /First %d /Length %d /Filter /FlateDecode >>\nstream\n" % (len(body) - len(info), len(stm)) + stm + b"\nendstream")
+            info_ref = b" /Info %d 0 R" % (len(objs) + 1)
+        else:
+            objs.append(info)
+            info_ref = b" /Info %d 0 R" % len(objs)
+    out, offs = bytearray(b"%PDF-1.5\n"), []
+    for n, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += b"%d 0 obj\n" % n + o + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offs)
+    out += b"trailer\n<< /Size %d /Root 1 0 R%s >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, info_ref, xref)
+    return bytes(out)
+
+def document_bytes(raw, ext=".pdf"):
+    import archive_engine as _v
+    return _v._document(raw, ext, None)
+
+def mkoffice(kind, parts, core=None):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("[Content_Types].xml", "<Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'/>")
+        for name, body in parts.items():
+            z.writestr(name, body)
+        if core:
+            z.writestr("docProps/core.xml", "<cp:coreProperties xmlns:cp='http://schemas.openxmlformats.org/package/2006/metadata/core-properties' "
+                       "xmlns:dc='http://purl.org/dc/elements/1.1/' xmlns:dcterms='http://purl.org/dc/terms/'>" + core + "</cp:coreProperties>")
+    return buf.getvalue()
+
+W = "xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'"
+DOCX = mkoffice("docx", {"word/document.xml": f"<w:document {W}><w:body>"
+                         "<w:p><w:r><w:t>标题：样窗复测报告</w:t></w:r></w:p>"
+                         "<w:p><w:r><w:t>编写：</w:t></w:r><w:r><w:t>林一</w:t></w:r><w:r><w:tab/><w:t>年份：2024</w:t></w:r></w:p>"
+                         "<w:tbl><w:tr><w:tc><w:p><w:r><w:t>波长</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>透过率</w:t></w:r></w:p></w:tc></w:tr>"
+                         "<w:tr><w:tc><w:p><w:r><w:t>550</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>74.27</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"
+                         "</w:body></w:document>"},
+                core="<dc:title>样窗复测</dc:title><dc:creator>林一</dc:creator><dcterms:created>2024-03-02T08:00:00Z</dcterms:created>")
+S = "xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main' xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'"
+XLSX = mkoffice("xlsx", {
+    "xl/workbook.xml": f"<workbook {S}><sheets><sheet name='读数' sheetId='1' r:id='rId1'/><sheet name='备注' sheetId='2' r:id='rId2'/></sheets></workbook>",
+    "xl/_rels/workbook.xml.rels": "<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'>"
+                                  "<Relationship Id='rId1' Target='worksheets/sheet1.xml'/><Relationship Id='rId2' Target='worksheets/sheet2.xml'/></Relationships>",
+    "xl/sharedStrings.xml": f"<sst {S}><si><t>站位</t></si><si><t>读数</t></si><si><r><t>H</t></r><r><t>1</t></r></si></sst>",
+    "xl/worksheets/sheet1.xml": f"<worksheet {S}><sheetData><row r='1'><c r='A1' t='s'><v>0</v></c><c r='B1' t='s'><v>1</v></c></row>"
+                                "<row r='2'><c r='A2' t='s'><v>2</v></c><c r='B2'><v>0.42</v></c></row>"
+                                "<row r='3'><c r='A3' t='inlineStr'><is><t>H2</t></is></c><c r='C3'><f>SUM(B2)</f><v>9</v></c></row></sheetData></worksheet>",
+    "xl/worksheets/sheet2.xml": f"<worksheet {S}><sheetData><row r='1'><c r='A1' t='inlineStr'><is><t>说明</t></is></c></row></sheetData></worksheet>"})
+A = "xmlns:a='http://schemas.openxmlformats.org/drawingml/2006/main' xmlns:p='http://schemas.openxmlformats.org/presentationml/2006/main'"
+PPTX = mkoffice("pptx", {f"ppt/slides/slide{n}.xml": f"<p:sld {A}><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>{t}</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>"
+                         for n, t in ((2, "第二页：结论"), (1, "第一页：编号 P1"), (10, "第十页"))})
 
 def h(b):
     return hashlib.sha256(b).hexdigest()
@@ -104,7 +169,7 @@ def exercise(tmp):
     reject("off-limits read", lambda: v.text("docs/private/notes.txt"))
     reject("off-limits copy", lambda: v.copy("docs/private/notes.txt", "lib/x"))
     ok("encodings", v.encoding("docs/gbk 表.csv") == "gb18030" and v.encoding("docs/u16.txt") == "utf-16"
-       and v.encoding(member) == "gb18030" and decode(os.urandom(64) + b"\x00\x01")[1] == "binary")
+       and v.encoding(member) == "gb18030" and decode(bytes(range(64)) + b"\x00\x01")[1] == "binary")
     ok("fields in any encoding", v.fields("docs/u16.txt") == {"编号": "N1", "年份": "2023"}
        and v.fields("docs/gbk 表.csv")["编制"] == "姚澄；Brandt, Kai" and v.fields("docs/gbk 表.csv")["#"] == "字典 1.0"
        and v.fields("docs/.hidden/cfg.yaml")["year"] == "2024" and v.fields("docs/a/方法.md", lines=True)["编号"] == ("M1", 2))
@@ -259,7 +324,7 @@ def exercise(tmp):
        and 'status="partial"' in said and "不需要再运行 seal" in said
        and "result.json 全文" in said and '"answers": []' in said and "----- list.json 全文 -----" in said and '"audit"' not in said)
     man = read(t_out / "_vault/manifest.json")
-    ok("one evidence folder, one log name", sorted(q.name for q in (t_out / "_vault").iterdir()) == ["HANDOFF.md", "audit.json", "manifest-sha256.txt", "manifest.json", "run.py"]
+    ok("one evidence folder, one log name", sorted(q.name for q in (t_out / "_vault").iterdir()) == ["HANDOFF.md", "REVIEW.html", "audit.json", "manifest-sha256.txt", "manifest.json", "run.py"]
        and not (tmp / "t-work/operations.jsonl").exists() and (tmp / "t-work/vault_copies.log").is_file()
        and man["closed_by"] == "finish" and len(man["operations"]) == 3 and len(man["not_recovered"]) == 1)
     sheet = (t_out / "_vault/HANDOFF.md").read_text(encoding="utf8")
@@ -359,6 +424,306 @@ def exercise(tmp):
         vv.copy("m/a.txt", "lib/a.txt")
         _, said = quiet(lambda: vv.finish(R_))
         ok("survives: " + label, "盘点" in text_ and "m/a.txt" in vv.files and "核对通过" in said and read(d / "out/result.json") == {"status": "partial"})
+
+    # 13.0: PDF and Office documents
+    simple = mkpdf(b"BT /F1 12 Tf 50 750 Td 14 TL (Report ID: T-079) Tj T* (Run: R431) Tj T* [(T550 per) 120 (cent:) -300 (74.27)] TJ ET")
+    flate = mkpdf(b"BT /F1 12 Tf 50 750 Td (\\(nested \\) paren\\) and \\101\\102) Tj 0 -14 Td <48656C6C6F> Tj ET", compress=True,
+                  info=b"<< /Title <FEFF6837 7A97 590D 6D4B> /Author (Lin Yi) /CreationDate (D:20240302080000+08'00') /Producer (synthetic) >>")
+    packed = mkpdf(b"BT (Packed info) Tj ET", compress=True, info=b"<< /Title (In an object stream) /Author (Zhou Er) >>", objstm_info=True)
+    scan = mkpdf(b"q 100 0 0 100 0 0 cm /Im1 Do Q")
+    cid = mkpdf(b"BT /F1 12 Tf <0012001F0033> Tj <00450067> Tj ET")
+    dd = tmp / "docs"
+    dd.mkdir()
+    for name, body in (("simple.pdf", simple), ("flate.pdf", flate), ("packed.pdf", packed), ("scan.pdf", scan), ("cid.pdf", cid),
+                       ("report.docx", DOCX), ("sheet.xlsx", XLSX), ("talk.pptx", PPTX), ("broken.docx", b"PK\x03\x04 not a zip")):
+        (dd / name).write_bytes(body)
+    with patch("shutil.which", return_value=None):
+        d1, d2, d3 = document(dd / "simple.pdf"), document(dd / "flate.pdf"), document(dd / "packed.pdf")
+        ds, dc = document(dd / "scan.pdf"), document(dd / "cid.pdf")
+    ok("pdf text with the standard library", d1["text"].splitlines() == ["Report ID: T-079", "Run: R431", "T550 percent: 74.27"]
+       and d1["method"].startswith("标准库") and d1["props"] == {"pages": 1})
+    ok("pdf: flate stream, escapes, hex strings, info dictionary", "(nested ) paren) and AB" in d2["text"] and "Hello" in d2["text"]
+       and d2["props"]["title"] == "样窗复测" and d2["props"]["author"] == "Lin Yi" and d2["props"]["created"] == "2024-03-02 08:00:00 +08:00"
+       and d2["props"]["producer"] == "synthetic")
+    ok("pdf: info dictionary inside an object stream", d3["props"].get("title") == "In an object stream" and "Packed info" in d3["text"])
+    ok("pdf without a text layer says so", ds["text"] == "" and "扫描件" in ds["note"] and dc["text"] == "" and "pdftotext" in dc["note"])
+    fake = tmp / "fake-bin"
+    fake.mkdir()
+    with patch("shutil.which", return_value=str(fake / "pdftotext")), \
+            patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, stdout="由外部工具提取\n".encode(), stderr=b"")):
+        ok("pdftotext is preferred when installed", document(dd / "cid.pdf")["text"] == "由外部工具提取\n" and document(dd / "cid.pdf")["method"] == "pdftotext")
+    dx, dt, dp, db = document(dd / "report.docx"), document(dd / "sheet.xlsx"), document(dd / "talk.pptx"), document(dd / "broken.docx")
+    ok("docx paragraphs, runs, tabs, table rows and core properties", dx["text"].splitlines() == ["标题：样窗复测报告", "编写：林一\t年份：2024", "波长\t透过率", "550\t74.27"]
+       and dx["props"] == {"title": "样窗复测", "creator": "林一", "created": "2024-03-02T08:00:00Z"} and fields(dd / "report.docx")["编写"] == "林一")
+    ok("xlsx sheets in workbook order, shared and inline strings, cached values only",
+       dt["text"].splitlines() == ["[工作表 读数]", "站位\t读数", "H1\t0.42", "H2\t\t9", "[工作表 备注]", "说明"]
+       and table(dd / "sheet.xlsx", strict=False) == [{"站位": "H1", "读数": "0.42"}, {"站位": "H2", "读数": ""}]
+       and table(dd / "sheet.xlsx", sheet="备注") == [])
+    reject("xlsx: a cell beyond the header is refused in strict mode", lambda: table(dd / "sheet.xlsx"))
+    reject("xlsx: unknown worksheet", lambda: table(dd / "sheet.xlsx", sheet="无"))
+    ok("pptx slides in numeric order", dp["text"].splitlines() == ["[第 1 页]", "第一页：编号 P1", "[第 2 页]", "第二页：结论", "[第 10 页]", "第十页"])
+    ok("a damaged document is reported, not raised", db["text"] == "" and db["note"].startswith("读取失败"))
+    save(dd / "case.json", dict(case_id="docs", output_contract={"case_id": "s", "status": "s"}))
+    with patch("shutil.which", return_value=None):
+        vd = Vault(dd, tmp / "d-out", tmp / "d-work")
+        shown = facts(dd, tmp / "d-out2", tmp / "d-work2")
+        ok("Vault reads documents", vd.text("report.docx").startswith("标题：样窗复测报告") and vd.fields("simple.pdf")["Run"] == "R431"
+           and set(vd.grep("74.27")) == {"simple.pdf", "report.docx"} and vd.table("sheet.xlsx", strict=False)[0]["站位"] == "H1"
+           and vd.docinfo("flate.pdf")["props"]["author"] == "Lin Yi" and vd.docinfo("scan.pdf")["chars"] == 0)
+        ok("facts shows document text and properties", "[PDF，正文由标准库 PDF 读取（只认简单字体）提取]" in shown and "Report ID: T-079" in shown
+           and 'v.docinfo(路径) -> {"title": "样窗复测"' in shown and "scan.pdf: PDF" in shown and "扫描件" in shown
+           and "[DOCX，正文由Office XML（标准库）提取]" in shown and 'v.table(路径) -> 2 行，列 ["站位", "读数"]' in shown
+           and "broken.docx: DOCX" in shown and "读取失败" in shown)
+        R_ = vd.draft(status="partial")
+        row = vd.copy("flate.pdf", "lib/flate.pdf")
+        quiet(lambda: vd.finish(R_))
+    ok("documents are copied byte for byte", (tmp / "d-out/lib/flate.pdf").read_bytes() == flate and row["sha256"] == h(flate))
+
+    # hostile and unusual documents (from an independent review): bounded, never raising, right text
+    import time as _time, zlib as _zlib, archive_engine as _vault
+    hd = tmp / "hostile"
+    hd.mkdir()
+    def timed(f):
+        t0 = _time.time()
+        value = f()
+        return value, _time.time() - t0
+    many_dicts = b"%PDF-1.4\n" + b"".join(b"%d 0 obj << /K %d >> endobj\n" % (n, n) for n in range(1, 6000)) + b"%%EOF"
+    digits = b"%PDF-1.4\n" + b"7" * 300000 + b"\n%%EOF"
+    bomb_stream = _zlib.compress(b"\0" * (80 << 20), 9)
+    bomb = b"%%PDF-1.4\n1 0 obj << /Length %d /Filter /FlateDecode >>\nstream\n" % len(bomb_stream) + bomb_stream + b"\nendstream\nendobj\n%%EOF"
+    long_content = mkpdf(b"BT " + b"(x) Tj " * 150000 + b"ET")
+    for name, body in (("dicts.pdf", many_dicts), ("digits.pdf", digits), ("bomb.pdf", bomb), ("long.pdf", long_content)):
+        (hd / name).write_bytes(body)
+    with patch("shutil.which", return_value=None):
+        res = {n: timed(lambda n=n: document(hd / n)) for n in ("dicts.pdf", "digits.pdf", "bomb.pdf", "long.pdf")}
+    ok("hostile PDFs finish quickly and do not raise", all(t < 8 for _, t in res.values())
+       and res["bomb.pdf"][0]["text"] == "" and "过大" in res["bomb.pdf"][0]["note"] and res["long.pdf"][0]["text"].startswith("x"))
+    odd = mkpdf(b"BT (A\\8B) Tj (C) Tj ET <414243")
+    indirect = mkpdf(b"BT (Indirect length) Tj ET").replace(b"/Length 26", b"/Length 9 0 R")
+    with patch("shutil.which", return_value=None):
+        ok("odd escapes and unterminated hex strings keep the text", "C" in document_bytes(odd)["text"])
+        ok("an indirect /Length does not cut the stream", "Indirect length" in document_bytes(indirect)["text"])
+        upd = mkpdf(b"BT (v1) Tj ET", info=b"<< /Title (Old) >>")
+        upd += b"6 0 obj\n<< /Title (New) >>\nendobj\ntrailer\n<< /Root 1 0 R /Info 6 0 R >>\n%%EOF\n"
+        ok("incremental update: the later info dictionary wins", document_bytes(upd)["props"]["title"] == "New")
+        enc = mkpdf(b"BT (secret) Tj ET", info=b"<< /Title (garbled) >>").replace(b"/Root 1 0 R", b"/Root 1 0 R /Encrypt 9 0 R")
+        de = document_bytes(enc)
+        ok("encrypted PDF: no garbled properties, no standard-library text", de["props"].get("encrypted") is True
+           and "title" not in de["props"] and de["text"] == "" and "加密" in de["note"])
+    with patch("shutil.which", return_value=str(tmp / "pdftotext")), \
+            patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, stdout=b"opened by pdftotext\n", stderr=b"")):
+        (hd / "enc.pdf").write_bytes(enc)
+        ok("encrypted PDF: pdftotext is still tried", document(hd / "enc.pdf")["text"] == "opened by pdftotext\n")
+    ok("non-PDF dates are left alone", _vault._pdf_date("1999-12-31T10:00:00") == "1999-12-31T10:00:00"
+       and _vault._pdf_date("D:20240302") == "2024-03-02")
+    tricky = mkoffice("docx", {"word/document.xml": f"<w:document {W} xmlns:mc='http://schemas.openxmlformats.org/markup-compatibility/2006'><w:body>"
+                               "<w:p><w:pPr><w:tabs><w:tab w:val='left' w:pos='720'/></w:tabs></w:pPr><w:r><w:t>编写：林一</w:t></w:r></w:p>"
+                               "<w:sdt><w:sdtContent><w:p><w:r><w:t>目录里的段落</w:t></w:r></w:p></w:sdtContent></w:sdt>"
+                               "<w:p><w:r><mc:AlternateContent><mc:Choice><w:t>BOX</w:t></mc:Choice><mc:Fallback><w:t>BOX</w:t></mc:Fallback></mc:AlternateContent></w:r></w:p>"
+                               "<w:p><w:r><w:delText>删掉的</w:delText><w:t>留下的</w:t></w:r></w:p>"
+                               "</w:body></w:document>"})
+    ok("docx: tab stops, content controls, alternate content, deletions", _vault._document(tricky, ".docx")["text"].splitlines()
+       == ["编写：林一", "目录里的段落", "BOX", "留下的"])
+    wide = mkoffice("xlsx", {
+        "xl/workbook.xml": f"<workbook {S}><sheets><sheet name='S' sheetId='1' r:id='rId1'/></sheets></workbook>",
+        "xl/_rels/workbook.xml.rels": "<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Target='worksheets/sheet1.xml'/></Relationships>",
+        "xl/sharedStrings.xml": f"<sst {S}><si><t>東京</t><rPh><t>トウキョウ</t></rPh></si></sst>",
+        "xl/worksheets/sheet1.xml": f"<worksheet {S}><sheetData><row r='1'><c r='C1'><v>3</v></c><c><v>4</v></c><c r='ZZZZZ1'><v>9</v></c>"
+                                    "<c r='A2' t='s'><v>0</v></c><c r='B2' t='s'><v>²</v></c></row></sheetData></worksheet>"})
+    dw, tw = timed(lambda: _vault._document(wide, ".xlsx"))
+    ok("xlsx: cells without a reference, absurd columns, phonetic runs, odd indexes", tw < 2 and dw["note"] == ""
+       and dw["text"].splitlines() == ["[工作表 S]", "東京\t²\t3\t4"])
+    (hd / "rows.xlsx").write_bytes(XLSX)
+    with patch.object(_vault, "XLSX_ROW_LIMIT", 2):
+        reject("a cut worksheet is refused by table()", lambda: table(hd / "rows.xlsx"))
+        ok("a cut worksheet is reported", "只读了前 2 行" in document(hd / "rows.xlsx")["note"])
+    (hd / "case.json").write_text(json.dumps(dict(case_id="h", output_contract={"case_id": "s"})), encoding="utf8")
+    (hd / "fake.xlsx").write_text("a,b\n1,2\n", encoding="utf8")
+    with patch("shutil.which", return_value=None):
+        shown_h, th = timed(lambda: facts(hd, tmp / "h-out", tmp / "h-work"))
+    ok("facts survives a CSV named .xlsx and the hostile PDFs", "fake.xlsx" in shown_h and th < 30)
+
+    # a large batch: folders summarised on screen, every path in the side file, pages filled
+    big = tmp / "big"
+    for k in range(340):
+        f = big / "m" / f"g{k % 7}" / f"f{k}.txt"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f"编号：B{k}\n" + ("x" * (k % 50)), encoding="utf8")
+    save(big / "case.json", dict(case_id="big", material_root="m", output_contract={"case_id": "s"}))
+    screen = facts(big, tmp / "big-out", tmp / "big-work")
+    side = (tmp / "big-work/vault_facts.md").read_text(encoding="utf8")
+    ok("large batch: folder summary on screen, every path in the side file", "按文件夹汇总" in screen and "m/g3/" in screen
+       and "m/g3/f10.txt" not in screen.split("===== 内容预览")[0] and all(f"m/g{k % 7}/f{k}.txt" in side for k in range(340))
+       and "只预览 120 种内容" in screen and len(screen.encode()) < 28500)
+
+    # V14. Independent permission, metadata, rerun and integrity checks on synthetic material.
+    alt = tmp / "check"
+    si, so, sw = alt / "i", alt / "o", alt / "w"
+    (si / "closed").mkdir(parents=True)
+    (si / "closed/unlisted.txt").write_bytes(b"fixture")
+    (si / "task.md").write_bytes("closed 目录不得读取".encode())
+    save(si / "case.json", dict(case_id="units", register="records.csv"))
+    (si / "records.csv").write_bytes("id,title,author,year\nR1,René,待补,2025\nR2,draft,,\nR2,draft,,\n".encode())
+    (si / "memo.txt").write_bytes("作者：周一\n年份：2024\n单位：μm\n仪器：甲\n仪器：乙\n".encode())
+    (si / "units.csv").write_bytes("α,β\n25 °C,50 μm\n".encode())
+    (si / "long.txt").write_bytes(("α" * 20000).encode())
+    ok("unknown restriction keeps even file names private", "unlisted.txt" not in facts(si, so, sw))
+    reject("no implicit inventory with unresolved permissions", lambda: Vault(si, so, sw))
+    first_screen = facts(si, so, sw, skip=["closed"])
+    next_screen = facts(si, so, sw, page=2)
+    ok("page byte budget includes long Unicode lines", max(len(t.encode()) for t in (first_screen, next_screen)) <= 28000)
+    v14 = Vault(si, so, sw)
+    ok("manual skip persists across commands", v14.skip == ["closed"] and "closed/unlisted.txt" not in v14.files)
+    ok("manual skip adds to, never replaces, declared restrictions",
+       set(Vault(src, alt / "o2", alt / "w2", skip=["docs/gbk 表.csv"]).skip) ==
+       {"docs/gbk 表.csv", "docs/private", "docs/locked.zip"})
+    ok("scientific UTF-8 survives decoding", v14.table("units.csv") == [{"α": "25 °C", "β": "50 μm"}] and
+       all(decode(x.encode())[0] == x for x in ("α", "25 °C", "50 μm", "René", "e\u0301")))
+    rule = {"author": ["author", "作者"], "year": ["year", "年份"], "title": "title", "unit": "单位",
+            "device": "仪器", "other": "unlisted"}
+    vals, refs = v14.metadata(rule, ("records.csv", "id", "R1"), "memo.txt")
+    ok("metadata priority, fallback, placeholders and unknowns", vals ==
+       dict(title="René", author="周一", year="2025", unit="μm", device=None, other=None))
+    ok("table record and text provenance", refs["year"] ==
+       dict(path="records.csv", column="id", id="R1", label="year", data_row=1) and
+       refs["author"] == dict(path="memo.txt", label="作者", line=1) and refs["device"] is None)
+    reject("duplicate registration requires a choice", lambda: v14.metadata(rule, ("records.csv","id","R2")))
+    reject("absent registration requires a choice", lambda: v14.metadata(rule, ("records.csv","id","R3")))
+    reject("metadata cannot cross scope", lambda: v14.metadata(rule, "closed/unlisted.txt"))
+    v14.copy("memo.txt", "lib/n.txt")
+    reject("archive cannot overwrite copy", lambda: v14.pack("lib/n.txt", {"n.txt": "lib/n.txt"}))
+    (so / "foreign.md").write_bytes(b"foreign")
+    reject("foreign generated file preserved", lambda: v14.write("foreign.md", "replace"))
+    v14.write("catalog.json", vals)
+    reject("case collision between generated names", lambda: v14.write("Catalog.json", vals))
+    quiet(lambda: v14.finish(dict(case_id="units", status="partial")))
+    proof = read(so / "_vault/manifest.json")["field_evidence"][0]["fields"]
+    ok("both sides of a disagreement kept", [x["value"] for x in proof["year"]["candidates"]] == ["2025","2024"]
+       and proof["device"]["state"] == "ambiguous" and proof["other"]["state"] == "missing"
+       and len(read(so / "_vault/audit.json")["warnings"]) == 2)
+    ok("intact verified after manual scope", verify(so, si)["ok"])
+    for changed in (so / "result.json", si / "task.md", si / "case.json", si / "records.csv"):
+        data = changed.read_bytes()
+        changed.write_bytes(data + b" ")
+        ok("altered " + changed.name, not verify(so, si)["ok"])
+        changed.write_bytes(data)
+    (si / "extra.txt").write_bytes(b"extra")
+    ok("new source reported", not verify(so, si)["ok"])
+    (si / "extra.txt").unlink()
+    (so / "result.json").unlink()
+    ok("missing result reported", not verify(so, si)["ok"])
+    save(so / "result.json", dict(case_id="units", status="partial", corrected=True))
+    ok("reseal notices changed result", not seal(si, so, sw).get("unchanged") and verify(so, si)["ok"])
+    # Failed replacement must leave the last usable copy, including on simulated disk exhaustion.
+    retry = Vault(si, so, sw)
+    with patch("shutil.copyfileobj", side_effect=fail):
+        reject("full disk while replacing", lambda: retry.copy("units.csv", "lib/n.txt"))
+    ok("old bytes survive a failed replacement", sha(so / "lib/n.txt") == sha(si / "memo.txt"))
+    retry.copy("units.csv", "lib/n.txt")
+    ok("replacement succeeds on retry", sha(so / "lib/n.txt") == sha(si / "units.csv"))
+    (so / "lib/already.txt").write_bytes((si / "units.csv").read_bytes())
+    retry.copy("units.csv", "lib/already.txt")
+    retry.write("foreign.md", "foreign")
+    quiet(lambda: retry.finish(dict(case_id="units", status="partial")))
+    rerun = Vault(si, so, sw)
+    reject("equal foreign copy never becomes replaceable", lambda: rerun.copy("memo.txt", "lib/already.txt"))
+    reject("equal foreign artifact never becomes replaceable", lambda: rerun.write("foreign.md", "changed"))
+    (si / "task.md").write_bytes(b"changed")
+    reject("no stale manual permission", lambda: Vault(si, so, sw))
+
+    # Registration, effective amendments and conflicting paths are independent of row ordering.
+    ledger = tmp / "edition"
+    ledger.mkdir()
+    def write_table(name, body):
+        (ledger / name).write_bytes(body.encode())
+    write_table("main.tsv", "code\ttitle\tyear\tsource\nZ\tOld\t2024\tunknown\nK\tTwo\t2023\tB\n")
+    header = "item,field,revision,priority,approved\n"
+    revisions = ["Z,title,First,2,Y", "Z,title,Second,11,Y", "Z,title,Denied,25,N", "Z,year,CANCEL,4,Y",
+                 "Z,title,Stale,2,Y", "Z,title,Second,11,Y", "unknown,title,Ignore,30,N"]
+    write_table("notes.txt", "author: X\nwriter: X\nyear: 2001\nsource: book\n")
+    write_table("updates.csv", header + "\n".join(revisions))
+    write_table("reverse.csv", header + "\n".join(reversed(revisions)))
+    write_table("tie.csv", header + "Z,title,A,6,Y\nZ,title,B,6,Y")
+    write_table("bad.csv", header + "K,code,new,6,Y")
+    write_table("repeated.csv", "code,title\nX,one\nX,two\n")
+    write_table("map.csv", "a,b\none,two\ntwo,A\ntwo,B\n")
+    save(ledger/"case.json",dict(register="main.tsv",aliases="map.csv"))
+    vg = Vault(ledger, tmp/"eg-out", tmp/"eg-work")
+    def apply(name):
+        return vg.register("main.tsv", "code", patches=(name,"item","field","revision"),
+                           keep=lambda r:r["approved"]=="Y", order=lambda r:int(r["priority"]), clear="CANCEL")
+    amended = apply("updates.csv")
+    ok("per-cell numeric ordering, approval, ties and stable order", amended==apply("reverse.csv")
+       and amended["Z"]["title"]=="Second" and amended["Z"]["year"] is None and amended["K"]["year"]=="2023")
+    ok("correction and original row provenance", amended["Z"].origins["title"]["data_row"]==2
+       and amended["Z"].origins["title"]["previous"]["data_row"]==1)
+    m, rr = vg.metadata({"writer":["writer","author"],"year":"year","src":"source","title":"title"},amended["Z"],"notes.txt")
+    ok("clearing a cell prevents text fallback", m["year"] is None and rr["year"]["cleared"] and rr["year"]["data_row"]==4
+       and vg.evidence[-1]["fields"]["year"]["state"]=="cleared")
+    ok("earliest matching label rather than first label in mapping", rr["writer"]["line"]==1 and rr["writer"]["label"]=="author")
+    ok("known placeholder falls through", m["src"]=="book" and rr["src"]["line"]==4 and rr["title"]["path"]=="updates.csv")
+    ok("case-specific placeholders", vg.metadata({"src":"source"},amended["Z"],"notes.txt",missing=[]) [0]["src"]=="unknown")
+    reject("reject equally authoritative conflicting changes",lambda:apply("tie.csv"))
+    reject("prevent primary key changes",lambda:apply("bad.csv"))
+    reject("no silent overwrite of duplicate primary key",lambda:vg.register("repeated.csv","code"))
+    edges=[("A","B"),("B","x"),("B","y"),("C","z"),("C","z"),("D","missing"),("E","A")]
+    want=({"C":"z"},{"A":"ambiguous","B":"ambiguous","D":"dangling","E":"ambiguous"})
+    ok("alias fanout, repeated edges and propagation", resolve(edges,"xyz")==resolve(reversed(edges),"xyz")==want)
+    ok("table preview catches fanout", "一名多指向" in facts(ledger,tmp/"alt-out",tmp/"alt-work"))
+    ok("long chain resolves without recursion",resolve([(k,k+1) for k in range(6000)],{6000})[0][0]==6000)
+    restore = make("restore-out", "restore-work")
+    restore.copy("docs/a/方法.md","direct.md",op="restore")
+    least = restore.recover(h(A),"first.md",key=str)
+    last = restore.recover(h(A),"last.md",key=lambda p:-len(p))
+    ok("custom recovery source priority", least["src"]==min(restore.find(h(A))) and
+       last["src"]==max(restore.find(h(A)),key=len))
+    ok("restore via copy is logged once like recover", len(restore.recovered)==3 and
+       restore._audit([])["counts"]["recovered"]==3)
+
+    # V16. Referencing an object is not a declaration that it is an instruction.
+    case16 = tmp/"case16"
+    s16, w16, o16 = case16/"in",case16/"work",case16/"out"
+    (s16/"batch"/"private").mkdir(parents=True)
+    (s16/"batch/private/inside.txt").write_bytes(b"excluded-marker")
+    (s16/"batch/paper.txt").write_bytes("题名：光路校准\n作者：岑文\n".encode())
+    (s16/"batch/note.txt").write_bytes("初版应保留\n".encode())
+    (s16/"batch/older.txt").write_bytes(b"earlier")
+    (s16/"batch/alias.csv").write_bytes("alias,uid\n value ,K\n".encode())
+    (s16/"batch/log.zip").write_bytes(rawzip([("表.txt",b"row1")]))
+    c16 = dict(case_id="sample", queries=[dict(source="batch/paper.txt")], broken_links=[dict(old_path="batch/older.txt")],
+               aliases="batch/alias.csv", admin_files=[{"path":"batch/note.txt"}],
+               material_root="batch",restricted_paths=["batch/private/"],output_contract={"case_id":"s","status":"s"})
+    save(s16/"case.json",c16)
+    header=facts(s16,o16,w16,brief=True)
+    test16=Vault(s16,o16,w16)
+    ok("mentions stay in inventory independent of key order", {"batch/paper.txt","batch/older.txt"} <= test16.files.keys())
+    ok("explicit controls under material root still recognized", {"batch/note.txt","batch/alias.csv"} <= test16.controls.keys())
+    ok("compact instructions plus exact data available locally", "初版应保留" in header and "alias|uid" in header and
+       "题名：光路校准" in (w16/"vault_facts.md").read_text(encoding="utf8"))
+    ok("no private filename in either mode", all("inside.txt" not in b and "excluded-marker" not in b
+       for b in [header,(w16/"vault_facts.md").read_text(encoding="utf8")]))
+    ok("preserve alias whitespace when requested", test16.table("batch/alias.csv",strip=False)[0]["alias"]==" value "
+       and test16.table("batch/alias.csv")[0]["alias"]=="value")
+    hs=test16.files["batch/log.zip"]["sha256"]
+    ok("digest index can exclude containers", hs not in test16.sources(containers=False) and hs in test16.sources() and
+       test16.sources(containers=False)[h(b"row1")]==["batch/log.zip!/表.txt"])
+    ok("recovery scope agrees with material index", test16.recover(hs,"lib/box.zip",containers=False) is None and
+       not (o16/"lib/box.zip").exists())
+    ok("effective versions retain unaffected keys",test16.current(["U","V","W","X"],[("U","X"),("U","V"),("V","W")])
+       =={"U":"W","V":"W","W":"W","X":"X"})
+    reject("unknown registration in version chain",lambda:test16.current(["U"],[("U","V")]))
+    reject("cyclic version chain",lambda:test16.current(["U","V"],[("U","V"),("V","U")]))
+    test16.copy("batch/paper.txt","lib/paper.txt")
+    _,small=quiet(lambda:test16.finish(dict(case_id="sample",status="partial")))
+    ok("brief preserves audit and scope",len(small.encode())<=2000 and "未恢复 1" in small and
+       verify(o16,s16)["ok"] and read(o16/"_vault/audit.json")["counts"]["not_recovered"]==1)
+    shortcase=dict(c16,description="字"*9000)
+    save(s16/"case.json",shortcase)
+    clipped=facts(s16,case16/"new-out",case16/"new-work",brief=True)
+    ok("brief explicit when case is clipped", "须读 /input/case.json" in clipped and len(clipped.encode())<=11500)
+    help_run=subprocess.run([sys.executable,"-B",str(PKG/"vault.py"),"api","register,current,table"],capture_output=True)
+    ok("api is usable without an input directory",help_run.returncode==0 and b"strip=True" in help_run.stdout
+       and b"patches=None" in help_run.stdout)
 
     if hasattr(os, "symlink"):
         try:

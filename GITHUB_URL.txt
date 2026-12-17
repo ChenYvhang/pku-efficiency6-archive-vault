@@ -1,2 +1,2 @@
-https://github.com/ChenYvhang/pku-efficiency6-archive-vault
+https://github.com/ChenYvhang/pku-efficiency6-archive-vault/tree/v20.0.0
 SKILL.md

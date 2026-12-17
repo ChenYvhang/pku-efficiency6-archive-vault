@@ -1,0 +1,269 @@
+{
+  "version": "20.0",
+  "attempt_id": null,
+  "conditions": {
+    "base1": {
+      "adapter_bytes": 9974,
+      "script_sha256": "81be4e57915a13889623ee8fd0bcefbfd82e83c1ef8fdf0c95f094170a521937",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ]
+    },
+    "skill1": {
+      "adapter_bytes": 1992,
+      "script_sha256": "e4297216feb98f0cbe569892d49c27200f3685da9d63ceb7c4f719867a954205",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ],
+      "first_output": 292167,
+      "calls": 8,
+      "first_pass": true
+    },
+    "base2": {
+      "adapter_bytes": 10731,
+      "script_sha256": "5c7cc18e54bb60fde51483283e51ab0d71f1da51e3014415776754d9df4d9ac2",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ]
+    },
+    "skill2": {
+      "adapter_bytes": 1221,
+      "script_sha256": "5fb1f7643ba09e5481a522fc80e483455b0a09abf9a24dfb2824326f88fde910",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ],
+      "first_output": 18508,
+      "calls": 7,
+      "first_pass": true
+    },
+    "base3": {
+      "adapter_bytes": 8906,
+      "script_sha256": "a4e6a2978294147237ce5bdd3d5a924a22a5f38240a882928bfaf03662b84485",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ]
+    },
+    "skill3": {
+      "adapter_bytes": 2354,
+      "script_sha256": "da3a5fbfbac7ca0f04525aabbae37ad3a7c3dbfb336c5a8b70ca564cd21dc0f9",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ],
+      "first_output": 13663,
+      "calls": 7,
+      "first_pass": true
+    },
+    "ref1": {
+      "adapter_bytes": 9294,
+      "script_sha256": "7e0f201fb5b826fe9dd61b173f3e51657b5b8489f182f7f358abf172aba8477b",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ],
+      "first_output": 10405,
+      "calls": 4,
+      "first_pass": true
+    },
+    "ref2": {
+      "adapter_bytes": 9923,
+      "script_sha256": "567f745ea666402a560e86a7ddf917b4b909622528f75d694d75f4046ed15487",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ],
+      "first_output": 11005,
+      "calls": 3,
+      "first_pass": true
+    },
+    "ref3": {
+      "adapter_bytes": 9142,
+      "script_sha256": "eddd15d5a99f8cb3d1b821a8130e93b11f5ebb41e5e5c1a917229488a548a7d3",
+      "batches": [
+        {
+          "passed": true,
+          "indexed": 8,
+          "physical": 10,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        },
+        {
+          "passed": true,
+          "indexed": 9,
+          "physical": 11,
+          "same_directory_repeat": true
+        }
+      ],
+      "first_output": 13370,
+      "calls": 4,
+      "first_pass": true
+    }
+  },
+  "units": "UTF-8 bytes",
+  "source": "Local synthetic work orders. See README.md.",
+  "description": {
+    "base": "Initial ordinary adapter, replay only",
+    "ref": "Repeated ordinary, original first output and replay",
+    "skill": "With archive-vault, original first output and replay"
+  },
+  "tasks": {
+    "1": "Literature cards",
+    "2": "Instrument quality control",
+    "3": "Shared project"
+  },
+  "faults": {
+    "baseline": {
+      "flagged_or_repaired": 2,
+      "restored": 0,
+      "normal_warnings": 0
+    },
+    "candidate": {
+      "flagged_or_repaired": 15,
+      "restored": 0,
+      "normal_warnings": 0
+    },
+    "repair": {
+      "flagged_or_repaired": 15,
+      "restored": 15,
+      "normal_warnings": 0
+    }
+  }
+}

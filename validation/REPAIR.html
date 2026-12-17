@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>资料交接台 · Archive Vault</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e39;--quiet:#50656b;--line:#d9e2df;--green:#086958;--sand:#f5f7f4;--red:#923c19}
+body{margin:0;background:var(--sand);color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{max-width:1320px;margin:auto;padding:0 4%}
+header{background:#103743;color:white}header>div{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em}
+.mark{width:24px;height:20px;border-radius:3px;border:2px solid #9be2cd;box-shadow:0 -4px 0 -2px #103743,0 -6px 0 -2px #9be2cd;display:grid;place-items:center}
+.mark:after{content:"";width:9px;height:4px;border-bottom:2px solid #9be2cd;border-left:2px solid #9be2cd;transform:rotate(-45deg) translateY(-1px)}
+header span,small,.tag{font-size:12px}.micro{font:12px ui-monospace,Consolas,monospace;letter-spacing:.05em}
+header span{color:#c1d9d9}section{margin:22px 0}
+.lead{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.32;margin:6px 0;overflow-wrap:anywhere}
+h2{font-size:17px}h3{font-size:14px;margin:15px 0 6px}
+p,small,.quiet{color:var(--quiet)}b{font-weight:600}
+button,label.btn,input{font:inherit;border-radius:7px;border:1px solid #c6d4d1;background:white;color:var(--ink);padding:8px 13px}
+button,label.btn{cursor:pointer}button:hover,label.btn:hover{background:#e7f4ef}button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px solid #41b39a;outline-offset:2px}
+button:disabled{opacity:.5}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.primary,label.btn.primary{background:var(--green);border-color:var(--green);color:white}
+label.btn input{width:1px;height:1px;position:absolute;clip-path:inset(100%);padding:0}
+#notice{background:#e3f2ec;padding:11px 16px;border-left:4px solid var(--green);margin-bottom:18px;overflow-wrap:anywhere}
+#notice.warn{background:#fff0d8;border-color:#c28431;color:#713805}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0;border:1px solid var(--line);border-radius:11px;background:white}
+.metric{padding:0 22px;border-left:1px solid var(--line)}.metric:first-child{border:none}
+.metric strong{display:block;font-size:29px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.metric span{font-size:13px;color:var(--quiet)}.metric small{display:block}
+.deck{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(285px,1fr);gap:16px;align-items:start}
+.box{border:1px solid var(--line);border-radius:12px;background:white;min-width:0;overflow:hidden}
+.nav{display:flex;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);overflow:auto}
+.nav button{border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;white-space:nowrap;padding:13px 2px 10px}
+.nav button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}
+.toolbar{padding:12px 16px;display:flex;gap:12px;align-items:center}
+#query{flex:1;min-width:50px;font-size:13px;padding:7px 10px}#count{white-space:nowrap}
+#list{max-height:540px;overflow:auto}button.row{display:flex;border:0;border-radius:0;border-top:1px solid #e8edeb;width:100%;padding:11px 17px;gap:14px;text-align:left;align-items:center}
+.row[aria-pressed=true]{background:#e6f4ee;box-shadow:inset 3px 0 var(--green)}.row div{min-width:0;flex:1}
+.row b,.row small{display:block;overflow-wrap:anywhere}.row .code{min-width:47px;max-width:25%;overflow-wrap:anywhere;color:var(--green);font:600 13px Consolas,monospace}
+.tag{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:5px;background:#e1f3ec;color:#06604e}
+.tag.amber{background:#ffedd6;color:var(--red)}.tag.blue{background:#eaf0f8;color:#345677}
+#focus{padding:18px 20px;overflow-wrap:anywhere}#focus h2{margin-top:9px}
+.detail{padding:8px 0;border-bottom:1px solid #e8edeb}.detail small,.detail b{display:block}
+.hash{font:12px/1.7 Consolas,monospace;word-break:break-all;padding:9px;background:#f3f6f6;border-radius:5px}
+#focus p{margin-top:4px}.foot{margin:24px 0 34px;border-top:1px solid var(--line);padding-top:13px;font-size:12px;color:var(--quiet)}
+.empty{padding:25px}#more{margin:10px 15px}button[hidden]{display:none}
+@media(max-width:870px){.deck{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr);row-gap:15px}.metric:nth-child(3){border:none}.metric{padding:0 14px}#list{max-height:328px}.micro{font-size:11px}.nav{gap:12px}.row .code{min-width:34px}header .micro{display:none}.row{font-size:13px}.lead{gap:12px}}
+@media print{.actions,.toolbar,#more{display:none}#list{max-height:none}.deck{display:block}.box{margin-bottom:20px}body{background:white}}
+</style>
+<header><div><div class="brand"><i class="mark"></i>资料交接台 <span class="micro">ARCHIVE VAULT</span></div><span id="edition"></span></div></header>
+<main>
+<section class="lead"><div><p class="micro">HANDOVER &nbsp; / &nbsp; 本地交付记录</p><h1 id="name">科研资料交接</h1><p id="status"></p></div>
+<div class="actions"><button id="sim">模拟交付后变动</button><label class="btn primary">选择交付目录复核<input aria-label="选择交付目录复核" id="dir" type="file" webkitdirectory multiple></label><button id="reset" hidden>返回封存记录</button></div></section>
+<div id="notice" role="status"></div><section class="metrics" id="metrics"></section>
+<section class="deck"><div class="box"><div class="nav" id="nav"></div><div class="toolbar"><input id="query" placeholder="搜索编号、路径、字段或摘要" aria-label="搜索记录"><small id="count"></small></div><div id="list"></div><button hidden id="more">显示更多</button></div>
+<aside class="box" id="focus" aria-live="polite"></aside></section>
+<div class="foot">本页是交付时的记录。复核只读取你选择的交付目录，在浏览器本机计算 SHA-256，不上传、不写入。请选择有权核验的输出目录，勿选原始资料或其上级目录。<br>网页复核限每个文件 64 MiB，跳过 _vault/。超限文件请用 vault.py verify 核对。摘要不能替代可信签名或业务判断。</div>
+</main>
+<script type="application/json" id="payload">{"case_id":"Demo / 复检档案","tool":"archive-vault 20.0","result_sha256":"0d2ceca0a552f942c5eed71e3b0fc136b798866b2e2afaa3e0a35dd77ad2e513","outputs":[{"path":"back/reading.csv","sha256":"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c","bytes":47,"origin":["data/b.csv","data/spare.csv"],"kind":"copy"},{"path":"docs/A.csv","sha256":"b6896dde97013a296dc08e69127f0928d5e42ecc209231b6dd8b9526fb884752","bytes":40,"origin":["data/a.csv"],"kind":"copy"},{"path":"docs/B.csv","sha256":"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c","bytes":47,"origin":["data/b.csv","data/spare.csv"],"kind":"copy"},{"path":"index.json","sha256":"d97485ffea01996a1fdb9a55dee0bf3def962f0e058fa86a5f37fc904986ef29","bytes":547,"origin":[],"kind":"deliverable"},{"path":"operations.jsonl","sha256":"f7811baca2166e061c8bf4cadea93c03c40259317ac4fe8973ff68984d7da621","bytes":414,"origin":[],"kind":"deliverable"}],"operations":[{"op":"copy","src":"data/a.csv","dst":"docs/A.csv","sha256":"b6896dde97013a296dc08e69127f0928d5e42ecc209231b6dd8b9526fb884752","bytes":40},{"op":"copy","src":"data/b.csv","dst":"docs/B.csv","sha256":"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c","bytes":47},{"op":"restore","src":"data/b.csv","dst":"back/reading.csv","sha256":"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c","bytes":47}],"field_evidence":[{"sources":[{"path":"ledger.csv","column":"id","id":"A","data_row":1},{"path":"data/a.csv"}],"fields":{"title":{"state":"selected","candidates":[{"value":"Run A","origin":{"path":"data/a.csv","label":"title","line":1}}]}}},{"sources":[{"path":"ledger.csv","column":"id","id":"B","data_row":2},{"path":"data/b.csv"}],"fields":{"title":{"state":"selected","candidates":[{"value":"Run B","origin":{"path":"data/b.csv","label":"title","line":1}}]}}}],"origins":{"b6896dde97013a296dc08e69127f0928d5e42ecc209231b6dd8b9526fb884752":["data/a.csv"],"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c":["data/b.csv","data/spare.csv"]},"audit":{"tool":"archive-vault 20.0","complete":true,"problems":[],"scope":{"material_roots":["data"],"not_opened":[],"controls":["case.json","ledger.csv","notice.csv"]},"counts":{"input_paths":3,"distinct_contents":2,"archive_members":0,"hidden_paths":0,"duplicate_groups":1,"copies_in_output":3,"other_deliverables":2,"input_paths_without_copy":0,"not_opened":0,"read_errors":0,"recovered":1,"not_recovered":0},"coverage":{"file_types":{".csv":3},"max_depth":2,"archives":{},"same_name_different_content":[]},"input_paths_without_copy":[],"not_opened":[],"read_errors":[],"recoveries":[{"sha256":"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c","source":"data/b.csv","target":"back/reading.csv","status":"restored"}],"case_digests_without_file":[],"uncertainty":[],"evidence":["_vault/manifest.json","_vault/manifest-sha256.txt","_vault/HANDOFF.md","_vault/REVIEW.html"],"rerun":"复跑脚本在 _vault/run.py，请在独立目录复跑并核对结果。复核：python3 vault.py verify \u003c输出目录\u003e --src \u003c输入目录\u003e，逐项重算 SHA-256；或在输出目录里执行 sha256sum -c _vault/manifest-sha256.txt。","reconciliation":{"status":"repaired","findings":[{"path":"index.json[B]","code":"索引漏项","before":null,"after":"B"},{"path":"result.json.current.A","code":"与原始依据不符","before":"A","after":"B"},{"path":"result.json.current.B","code":"与原始依据不符","before":"A","after":"B"},{"path":"result.json.recovery","code":"与原始依据不符","before":[{"target":"back/reading.csv","src":null}],"after":[{"target":"back/reading.csv","src":"data/b.csv"}]},{"path":"result.json.answers.Query","code":"与原始依据不符","before":{"id":"A","line":3,"value":0.5},"after":{"id":"B","line":4,"value":0.57}},{"path":"operations.jsonl","code":"与复制回执不符","before":null,"after":null}],"repairs":[{"file":"result.json","previous":"7d2ea58771890538dd2e870d84935e5fcbdb73a57c96abfbb9010d6df3fe1abe","corrected":"6a02da24f1283a34efd67cb1fb6d9603b7291ecbaa79e72f8c16547379621e36"},{"file":"index.json","previous":"7dd127292dbc85bb57203561e6e2049f7bb4e3b36692c9157fb79d487bc0675c","corrected":"cb7825044302204279aa1792f83da5aadb4d4d98516f6ac06c2c0e03b5c54b10"},{"file":"operations.jsonl","previous":"b6d466715f687f06a3e53ae9d9233ade186d8c8fecdc79fac46ec5da7c061303","corrected":"07ed62a7f93edeb9ba38ef0da322cec05837e141f314bc9c658f193da5601741"}],"rules":{"key":"id","checksum":"hash","category":"type","layout":"docs/{id}.csv","extent":"year","fixes":["id","字段","值","日期","批准","Y"],"changes":["old","new","when","state","yes"],"clear":null,"containers":false,"meta":{"title":"title"},"missing":null,"aliases":null,"number":true},"fields":["answers","current","recovery"],"expected_records":2},"warnings":[],"stale_outputs_removed":[]},"index":[{"id":"A","kind":"obs","path":"docs/A.csv","title":"Run A","refs":{"title":"text:1"},"sha256":"b6896dde97013a296dc08e69127f0928d5e42ecc209231b6dd8b9526fb884752","sources":["data/a.csv"]},{"id":"B","kind":"obs","path":"docs/B.csv","title":"Run B","refs":{"title":"text:1"},"sha256":"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c","sources":["data/b.csv","data/spare.csv"]}],"result_bytes":316,"citations":[{"query":"Query","column":"reading","id":"B","line":4,"status":"matched","criteria":{"channel":"007"},"valid_rows":1,"skipped_cells":0,"tables":1,"locations":[{"id":"B","line":4}],"expected_id":"B","expected_line":4,"raw":"0.57","src":"data/b.csv","dst":"docs/B.csv","sha256":"5db2da717df62dd2c88e743548e7e6772b39df798c68254cebd31dc8187d6c2c","selectors":{"channel":"007"}}],"status":"complete","current":{"A":"B","B":"B"},"issues":[],"answers":{"Query":{"id":"B","line":4,"value":0.57}},"recovery":[{"target":"back/reading.csv","src":"data/b.csv"}]}</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById('payload').textContent), A=D.audit, C=A.counts;
+const $=id=>document.getElementById(id), arr=x=>Array.isArray(x)?x:[], dict=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+function txt(x){return x==null?"未提供":typeof x==="object"?JSON.stringify(x):String(x)}
+function el(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=txt(text);if(cls)e.className=cls;return e}
+function badge(t,hot=false){return el("span",t,"tag"+(hot?" amber":""))}
+function add(parent,...children){for(let c of children)parent.append(c)}
+const ops=new Map(D.operations.map(x=>[x.dst,x])), idx=new Map(arr(D.index).filter(x=>x&&typeof x==="object").map(x=>[x.path||x.library_path,x]));
+const proofs=new Map(); for(const row of D.field_evidence){for(const ref of row.sources){if(!proofs.has(ref.path))proofs.set(ref.path,[]);proofs.get(ref.path).push(row)}}
+const receipts=D.outputs.filter(r=>r.sha256).concat(D.result_sha256?[{path:"result.json",sha256:D.result_sha256,bytes:D.result_bytes,kind:"deliverable"}]:[]);
+const copies=receipts.filter(o=>o.kind==="copy"), material=copies.filter(o=>ops.get(o.path)?.op!=="restore");
+const scope=A.scope, health=A.complete?"封存时文件核对通过":"封存核对存在异常";
+const status=({partial:"部分完成",complete:"完成",completed:"完成",failed:"失败"})[D.status]||txt(D.status);
+$("name").textContent=txt(D.case_id||"科研资料交接");
+$("edition").textContent=D.tool+"　·　离线查阅";
+$("status").textContent="工单状态 · "+status+"　 / 　"+health;
+const warnings=[...arr(A.problems),...arr(A.warnings)];
+const catalog=receipts.map((o,i)=>{
+ let item=idx.get(o.path)||{},op=ops.get(o.path)||{},id=item.id||item.doc_id||"",current=dict(D.current);
+ let state=op.op==="restore"?"已恢复":o.kind!=="copy"?"清单":id&&Object.hasOwn(current,id)?(current[id]===id?"现行":"旧版"):item.version_status||"复制件";
+ return {id:id||String(i+1).padStart(2,"0"),title:item.title||item.fields?.["题名"]||o.path,sub:o.path,tag:state,
+    o,item,op,alt:id&&Object.hasOwn(current,id)&&current[id]!==id?current[id]:null,origin:D.origins[o.sha256]||[]}
+});
+const review=[];
+const audit=dict(A.reconciliation), decisions=arr(audit.findings).map((x,n)=>({
+ id:String(n+1).padStart(2,"0"),title:x.path,sub:x.code,tag:audit.status==="repaired"?"已重建":"待核对",
+ hot:audit.status!=="repaired",info:{"核对项目":x.path,"发现":x.code,"原记录":x.before,"原始依据对应值":x.after}
+}));
+const lineage=Object.entries(dict(D.current)).map(([id,last])=>{
+ const it=catalog.find(r=>String(r.id)===id),end=catalog.find(r=>String(r.id)===String(last));
+ return {id,title:id===String(last)?id+" · 保持现行":id+" → "+last,sub:it?.title||"无对应落库记录",
+ tag:id!==String(last)?"已替换":it?"现行":"缺件",hot:!it||!end,
+ info:{"原始编号":id,"原件位置":it?.o?.path||"未落库","现行编号":last,"现行位置":end?.o?.path||"未落库"}}
+});
+function problem(id,list,tag="核查"){for(const a of arr(list)){review.push({id,title:txt(a?.path||a?.target||a),sub:txt(a?.reason||id),tag,hot:true,info:a})}}
+problem("缺件",D.missing);problem("未登记",D.unmatched);problem("未恢复",arr(A.recoveries).filter(r=>r.status==="not_found"));
+problem("问题",D.issues);problem("说明",D.uncertainties);problem("读取失败",A.read_errors);problem("提醒",warnings);problem("范围",A.not_opened,"未打开");
+if(!arr(D.issues).length&&!arr(D.uncertainties).length)problem("备注",A.uncertainty);
+const answers=Object.entries(D.answers||{}).map(([k,a])=>({id:a?.id&&Array.isArray(D.answers)?a.id:k,title:txt(a?.value===undefined?a:a.value),sub:a?.line?"依据 "+txt(a.id)+" · 第 "+a.line+" 行":txt(a?.note||a?.evidence||"见原始结果"),tag:a?.value===null?"无值":"结果",hot:a?.value===null,info:a}));
+let scans=[],mode="files",selected=null,limit=80,epoch=0;
+function stats(){
+ const entries=[["入库复制件",material.length,"按落库目标计"],["已恢复",C.recovered,"未恢复 "+C.not_recovered+" 项"],["重复内容组",C.duplicate_groups,C.input_paths+" 条可读资料路径"],["封存提醒",warnings.length,"另有 "+C.not_opened+" 项未打开"]];
+ $("metrics").replaceChildren();for(const [a,b,c] of entries){let m=el("div",undefined,"metric");add(m,el("span",a),el("strong",b),el("small",c));$("metrics").append(m)}
+}
+function tabs(){return [["files","交付清单",catalog],["issues","问题与范围",review],["qa","检索结果",answers],["changes","核对差异",decisions],["versions","版本去向",lineage],["checks","目录复核",scans]].filter(x=>x[0]==="files"||x[2].length)}
+function change(to){mode=to;selected=null;limit=80;$("query").value="";$("list").scrollTop=0;draw()}
+function draw(){
+ $("nav").replaceChildren();
+ for(const [key,title,rows] of tabs()){let b=el("button",title+" "+rows.length);b.setAttribute("aria-pressed",String(mode===key));b.onclick=()=>change(key);$("nav").append(b)}
+ let search=$("query").value.trim().toLowerCase(),rows=tabs().find(t=>t[0]===mode)[2].filter(r=>!search||JSON.stringify(r).toLowerCase().includes(search));
+ $("count").textContent=rows.length+" 条";$("list").replaceChildren();
+ if(!rows.includes(selected))selected=rows[0];
+ if(!rows.length)$("list").append(el("p","未找到匹配记录。","empty"));
+ for(const r of rows.slice(0,limit)){
+   let b=el("button",undefined,"row"),t=el("div");add(t,el("b",r.title));if(r.title!==r.sub)add(t,el("small",r.sub));
+   add(b,el("span",r.id,"code"),t,badge(r.tag,r.hot||r.tag==="旧版"));
+   b.setAttribute("aria-pressed",String(selected===r));b.onclick=()=>{selected=r;for(const x of $("list").children)x.setAttribute("aria-pressed",String(x===b));detail()};$("list").append(b)}
+ $("more").hidden=rows.length<=limit;detail();
+}
+function detail(){
+ const pane=$("focus"),r=selected;pane.replaceChildren();
+ if(!r){pane.append(el("p","选择一条记录查看详情。"));return}
+ add(pane,badge(r.id+" · "+r.tag,r.hot),el("h2",r.title));
+ const line=(label,value)=>{let d=el("div",undefined,"detail");add(d,el("small",label),el("b",value));pane.append(d)};
+ if(!r.o){
+    let cite=mode==="qa"?arr(D.citations).find(x=>x.query===String(r.id)):null;
+    if(cite){
+      add(pane,badge(({matched:"原表单元格一致",unverified:"待人工复核",review:"存在疑点",no_claim:"没有数值主张"})[cite.status],cite.status!=="matched"));
+      if(cite.criteria){
+        line("查询条件",Object.entries(cite.criteria).map(([k,v])=>k+" = "+txt(v)).join("，"));
+        if(cite.tables!==undefined)line("本次核对",cite.tables+" 张表，"+cite.valid_rows+" 条有效记录，排除 "+cite.skipped_cells+" 个缺测值");
+        if(cite.valid_rows>1)line("候选位置（最多显示 5 条）",arr(cite.locations).map(x=>x.id+" 第 "+x.line+" 行").join("、"));
+      }
+      if(cite.src){
+        line(cite.status==="review"?"原表复核位置":"引用位置",txt(cite.expected_id??cite.id)+" · 第 "+(cite.expected_line??cite.line)+" 行 · "+cite.column);
+        if(Object.hasOwn(cite,"raw"))line("原始值",cite.raw+(cite.unit?" "+cite.unit:""));
+        for(const [key,val] of Object.entries(cite.selectors||{}))line(key,val);
+        line("输入来源",cite.src);line("归档文件",cite.dst);
+        add(pane,el("h3","SHA-256"),el("div",cite.sha256,"hash"));
+      }
+      for(const issue of arr(cite.problems))line("复核提醒",issue);
+      if(cite.reason)line(cite.status==="no_claim"?"留空原因":"限制",cite.reason);
+      if(cite.status==="no_claim")line("说明","答案留空。请在问题与范围中查看未解决事项。");
+    }
+    else if(r.info&&typeof r.info==="object"){for(const [k,v] of Object.entries(r.info))line(k,v)}
+    else if(r.sub!==r.title)add(pane,el("p",r.sub));
+    if(r.info?.id){let target=catalog.find(x=>x.id===r.info.id);if(target){let b=el("button","查看对应资料");b.onclick=()=>{change("files");selected=target;draw()};pane.append(b)}}
+    return
+ }
+ const {o,item,op}=r;
+ if(r.alt)line("现行编号",r.alt);
+ if(Array.isArray(item.years))line("数据覆盖",item.years.join(" – ")+"　"+(item.rows??"—")+" 行");
+ if(item.unit)line("单位",item.unit);
+ line("交付路径 · "+o.bytes.toLocaleString()+" 字节",o.path);
+ if(op.src)line("实际复制来源",op.src);
+ for(const p of r.origin)if(p!==op.src)line("相同字节来源",p);
+ add(pane,el("h3","SHA-256"),el("div",o.sha256,"hash"));
+ let e=proofs.get(op.src)||[];
+ if(e.length>1&&r.item?.id!=null)e=e.filter(x=>x.sources.some(s=>String(s.id)===String(r.item.id)));
+ if(e.length){add(pane,el("h3","字段从哪里来"));for(const entry of e)for(const [k,item] of Object.entries(entry.fields)){
+    if(!item.candidates.length)line(k,"未提供");
+    for(const c of item.candidates){
+        const ref=c.origin;line(k+" · "+ref.path+(ref.line?" 第 "+ref.line+" 行":" 数据行 "+ref.data_row),ref.cleared?"已撤回":c.value);
+    }
+ }}
+ else if(item.refs||item.field_sources)line("字段出处",item.refs||item.field_sources)
+}
+function note(t,warn=false){$("notice").className=warn?"warn":"";$("notice").textContent=t}
+function start(){
+ epoch++;scans=[];$("sim").disabled=false;$("dir").value="";$("reset").hidden=true;
+ const messages={consistent:"已核对登记与交付。",review:"发现 "+decisions.length+" 处差异，请查看核对差异。",repaired:"已按原始依据修复，保留 "+decisions.length+" 条差异记录。",unverified:"本次业务复核未完成。"};
+ note((messages[audit.status]||"当前为封存快照。")+"可选择交付目录核对文件是否有变动。",["review","unverified"].includes(audit.status));
+ change(decisions.length?"changes":"files")
+}
+function compare(actual,trial){
+ const expected=new Map(receipts.map(o=>[o.path,o.sha256])), byHash=new Map();
+ for(const [p,h] of actual)if(h){if(!byHash.has(h))byHash.set(h,[]);byHash.get(h).push(p)}
+ scans=[];
+ for(const [p,h] of expected){
+  let current=actual.get(p),found=byHash.get(h)||[],tag=current===h?"一致":current===null?"未核验":current?"内容改变":found.length?"同摘要另存":"缺失";
+  scans.push({id:"文件",title:p,tag,hot:tag!=="一致",sub:found.length&&tag!=="一致"?"原摘要另见 "+found.join("、"):"预期 "+h.slice(0,14),info:{"预期摘要":h,"当前摘要":current||"无可用值","同摘要位置":found.length?found.join("、"):"未找到"}})
+ }
+ for(const [p,h] of actual)if(!expected.has(p))scans.push({id:"新增",title:p,tag:"清单外",hot:true,sub:h||"无法核验",info:{"当前摘要":h}});
+ scans.sort((a,b)=>Number(b.hot)-Number(a.hot));let errs=scans.filter(r=>r.hot).length;
+ note((trial?"演练结果 · 在内存中构造变化，实际文件未改动。":"所选目录 · ")+"一致 "+(scans.length-errs)+" 项，需复核 "+errs+" 项。",!!errs);
+ $("reset").hidden=false;change("checks")
+}
+$("sim").onclick=()=>{
+ ++epoch;let m=new Map(receipts.map(o=>[o.path,o.sha256]));
+ const examples=material.length>=3?material:receipts;
+ let [a,b,c]=examples;if(a){m.delete(a.path);m.set("移位演练/"+a.path,a.sha256)}
+ if(b)m.set(b.path,b.sha256.replace(/^./,x=>x==="0"?"1":"0"));
+ if(c)m.delete(c.path);compare(m,true)
+};
+$("dir").onchange=async ev=>{
+ let files=Array.from(ev.target.files);if(!files.length)return;
+ const gen=++epoch, m=new Map();$("reset").hidden=false;
+ const paths=files.map(f=>[f,f.webkitRelativePath.split("/").slice(1).join("/")]).filter(x=>x[1]&&!x[1].startsWith("_vault/"));
+ if(!paths.some(x=>x[1]==="result.json")&&!paths.some(x=>receipts.some(o=>o.path===x[1]))){note("请选择交付根目录。没有识别到任何交付路径，未读取文件。",true);return}
+ if(!window.crypto?.subtle){note("当前浏览器不支持本地摘要计算，请使用 vault.py verify。",true);return}
+ for(const [f,p] of paths){
+   if(gen!==epoch)return;note("本地核对中 "+(m.size+1)+" / "+paths.length);
+   let h=null;if(f.size<=64*1024*1024)try{let hash=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());h=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("")}catch{}
+   m.set(p,h)
+ }
+ if(gen===epoch)compare(m,false);ev.target.value=""
+};
+$("reset").onclick=start;$("query").oninput=()=>{limit=80;draw()};$("more").onclick=()=>{limit+=80;draw()};stats();start()
+</script></html>

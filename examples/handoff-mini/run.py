@@ -20,9 +20,9 @@ for row in register:
         continue
     name = found[0].rsplit("/", 1)[-1]
     done = v.copy(found[0], place(case["library_layout"], 类别=row["类别"], id=row["id"], 源文件名=name))
-    meta = v.fields(found[0])                     # 只取正文里明确写着的
+    meta, origin = v.metadata({"authors": "编写", "year": "年份"}, found[0])
     R["catalog"].append(dict(id=row["id"], library_path=done["dst"], sha256=done["sha256"], source_paths=found,
-                             authors=[a for a in meta.get("编写", "").split("；") if a], year=meta.get("年份")))
+                             authors=[a for a in (meta["authors"] or "").split("；") if a], year=meta["year"]))
     aliases.update({p: row["id"] for p in found})
 
 notice = "admin/notice.md"                        # 版本关系只按通知：M2 取代 M1
