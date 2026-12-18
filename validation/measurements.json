@@ -1,269 +1,4610 @@
 {
-  "version": "20.0",
-  "attempt_id": null,
-  "conditions": {
-    "base1": {
-      "adapter_bytes": 9974,
-      "script_sha256": "81be4e57915a13889623ee8fd0bcefbfd82e83c1ef8fdf0c95f094170a521937",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ]
+  "new_initial": {
+    "trials": {
+      "rb1": {
+        "calls": 3,
+        "read_bytes": 8350,
+        "elapsed": 63.345,
+        "terminal_bytes": 8350,
+        "guide_bytes": 0,
+        "all_read": 8350,
+        "all_elapsed": 63.345,
+        "total_calls": 3,
+        "total_bytes": 8350,
+        "process_seconds": 0.276,
+        "bytes": 6131,
+        "argv_bytes": 188,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "eb1": {
+        "calls": 4,
+        "read_bytes": 8555,
+        "elapsed": 58.825,
+        "terminal_bytes": 8555,
+        "guide_bytes": 0,
+        "all_read": 16077,
+        "all_elapsed": 65.591,
+        "total_calls": 5,
+        "total_bytes": 16077,
+        "process_seconds": 0.165,
+        "bytes": 4705,
+        "argv_bytes": 231,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "pb1": {
+        "calls": 4,
+        "read_bytes": 15089,
+        "elapsed": 62.679,
+        "terminal_bytes": 15089,
+        "guide_bytes": 0,
+        "all_read": 15089,
+        "all_elapsed": 62.679,
+        "total_calls": 4,
+        "total_bytes": 15089,
+        "process_seconds": 0.176,
+        "bytes": 5074,
+        "argv_bytes": 366,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "ro1": {
+        "calls": 3,
+        "read_bytes": 11144,
+        "elapsed": 73.703,
+        "terminal_bytes": 10127,
+        "guide_bytes": 1017,
+        "all_read": 11144,
+        "all_elapsed": 73.703,
+        "total_calls": 3,
+        "total_bytes": 10127,
+        "process_seconds": 0.802,
+        "bytes": 6817,
+        "argv_bytes": 204,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "eo1": {
+        "calls": 2,
+        "read_bytes": 8677,
+        "elapsed": 45.453,
+        "terminal_bytes": 7660,
+        "guide_bytes": 1017,
+        "all_read": 8677,
+        "all_elapsed": 45.453,
+        "total_calls": 2,
+        "total_bytes": 7660,
+        "process_seconds": 0.32,
+        "bytes": 5046,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "po1": {
+        "calls": 3,
+        "read_bytes": 11987,
+        "elapsed": 60.772,
+        "terminal_bytes": 10970,
+        "guide_bytes": 1017,
+        "all_read": 11987,
+        "all_elapsed": 60.772,
+        "total_calls": 3,
+        "total_bytes": 10970,
+        "process_seconds": 0.37,
+        "bytes": 5664,
+        "argv_bytes": 427,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "rs1": {
+        "calls": 3,
+        "read_bytes": 11852,
+        "elapsed": 65.322,
+        "terminal_bytes": 10735,
+        "guide_bytes": 1117,
+        "all_read": 11852,
+        "all_elapsed": 65.322,
+        "total_calls": 3,
+        "total_bytes": 10735,
+        "process_seconds": 0.663,
+        "bytes": 6833,
+        "argv_bytes": 204,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "es1": {
+        "calls": 2,
+        "read_bytes": 9242,
+        "elapsed": 43.206,
+        "terminal_bytes": 8125,
+        "guide_bytes": 1117,
+        "all_read": 9242,
+        "all_elapsed": 43.206,
+        "total_calls": 2,
+        "total_bytes": 8125,
+        "process_seconds": 0.275,
+        "bytes": 4845,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ps1": {
+        "calls": 3,
+        "read_bytes": 10893,
+        "elapsed": 63.065,
+        "terminal_bytes": 9776,
+        "guide_bytes": 1117,
+        "all_read": 10893,
+        "all_elapsed": 63.065,
+        "total_calls": 3,
+        "total_bytes": 9776,
+        "process_seconds": 0.342,
+        "bytes": 5405,
+        "argv_bytes": 363,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "rb2": {
+        "calls": 3,
+        "read_bytes": 8420,
+        "elapsed": 65.026,
+        "terminal_bytes": 8420,
+        "guide_bytes": 0,
+        "all_read": 8420,
+        "all_elapsed": 65.026,
+        "total_calls": 3,
+        "total_bytes": 8420,
+        "process_seconds": 0.353,
+        "bytes": 6483,
+        "argv_bytes": 188,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "eb2": {
+        "calls": 4,
+        "read_bytes": 9305,
+        "elapsed": 55.73,
+        "terminal_bytes": 9305,
+        "guide_bytes": 0,
+        "all_read": 9305,
+        "all_elapsed": 55.73,
+        "total_calls": 4,
+        "total_bytes": 9305,
+        "process_seconds": 0.191,
+        "bytes": 4820,
+        "argv_bytes": 232,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "pb2": {
+        "calls": 4,
+        "read_bytes": 15530,
+        "elapsed": 65.376,
+        "terminal_bytes": 15530,
+        "guide_bytes": 0,
+        "all_read": 15530,
+        "all_elapsed": 65.376,
+        "total_calls": 4,
+        "total_bytes": 15530,
+        "process_seconds": 0.213,
+        "bytes": 5377,
+        "argv_bytes": 366,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "ro2": {
+        "calls": 3,
+        "read_bytes": 11654,
+        "elapsed": 68.897,
+        "terminal_bytes": 10637,
+        "guide_bytes": 1017,
+        "all_read": 11654,
+        "all_elapsed": 68.897,
+        "total_calls": 3,
+        "total_bytes": 10637,
+        "process_seconds": 0.757,
+        "bytes": 7123,
+        "argv_bytes": 204,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "eo2": {
+        "calls": 2,
+        "read_bytes": 8724,
+        "elapsed": 48.799,
+        "terminal_bytes": 7707,
+        "guide_bytes": 1017,
+        "all_read": 8724,
+        "all_elapsed": 48.799,
+        "total_calls": 2,
+        "total_bytes": 7707,
+        "process_seconds": 0.305,
+        "bytes": 4842,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "po2": {
+        "calls": 3,
+        "read_bytes": 11695,
+        "elapsed": 53.618,
+        "terminal_bytes": 10678,
+        "guide_bytes": 1017,
+        "all_read": 11695,
+        "all_elapsed": 53.618,
+        "total_calls": 3,
+        "total_bytes": 10678,
+        "process_seconds": 0.351,
+        "bytes": 5392,
+        "argv_bytes": 396,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "rs2": {
+        "calls": 4,
+        "read_bytes": 16597,
+        "elapsed": 70.689,
+        "terminal_bytes": 15480,
+        "guide_bytes": 1117,
+        "all_read": 16597,
+        "all_elapsed": 70.689,
+        "total_calls": 4,
+        "total_bytes": 15480,
+        "process_seconds": 0.802,
+        "bytes": 7029,
+        "argv_bytes": 276,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "es2": {
+        "calls": 2,
+        "read_bytes": 9299,
+        "elapsed": 51.235,
+        "terminal_bytes": 8182,
+        "guide_bytes": 1117,
+        "all_read": 9299,
+        "all_elapsed": 51.235,
+        "total_calls": 2,
+        "total_bytes": 8182,
+        "process_seconds": 0.295,
+        "bytes": 5208,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ps2": {
+        "calls": 5,
+        "read_bytes": 15410,
+        "elapsed": 74.744,
+        "terminal_bytes": 14293,
+        "guide_bytes": 1117,
+        "all_read": 15410,
+        "all_elapsed": 74.744,
+        "total_calls": 5,
+        "total_bytes": 14293,
+        "process_seconds": 0.341,
+        "bytes": 5144,
+        "argv_bytes": 539,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      }
     },
-    "skill1": {
-      "adapter_bytes": 1992,
-      "script_sha256": "e4297216feb98f0cbe569892d49c27200f3685da9d63ceb7c4f719867a954205",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
+    "arms": {
+      "b": {
+        "n": 6,
+        "med": {
+          "calls": 4.0,
+          "read_bytes": 8930.0,
+          "elapsed": 63.012,
+          "terminal_bytes": 8930.0,
+          "guide_bytes": 0.0,
+          "all_read": 12197.0,
+          "all_elapsed": 64.18549999999999,
+          "total_calls": 4.0,
+          "total_bytes": 12197.0,
+          "process_seconds": 0.202,
+          "bytes": 5225.5,
+          "argv_bytes": 231.5
         },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
+        "total": {
+          "calls": 22,
+          "read_bytes": 65249,
+          "elapsed": 370.981,
+          "terminal_bytes": 65249,
+          "guide_bytes": 0,
+          "all_read": 72771,
+          "all_elapsed": 377.747,
+          "total_calls": 23,
+          "total_bytes": 72771,
+          "process_seconds": 1.374,
+          "bytes": 32590,
+          "argv_bytes": 1571
         },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 0,
+          "kit": 0,
+          "final": 6
         }
-      ],
-      "first_output": 292167,
-      "calls": 8,
-      "first_pass": true
+      },
+      "b1": {
+        "n": 3,
+        "med": {
+          "calls": 4,
+          "read_bytes": 8555,
+          "elapsed": 62.679,
+          "terminal_bytes": 8555,
+          "guide_bytes": 0,
+          "all_read": 15089,
+          "all_elapsed": 63.345,
+          "total_calls": 4,
+          "total_bytes": 15089,
+          "process_seconds": 0.176,
+          "bytes": 5074,
+          "argv_bytes": 231
+        },
+        "total": {
+          "calls": 11,
+          "read_bytes": 31994,
+          "elapsed": 184.849,
+          "terminal_bytes": 31994,
+          "guide_bytes": 0,
+          "all_read": 39516,
+          "all_elapsed": 191.615,
+          "total_calls": 12,
+          "total_bytes": 39516,
+          "process_seconds": 0.617,
+          "bytes": 15910,
+          "argv_bytes": 785
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 0,
+          "kit": 0,
+          "final": 3
+        }
+      },
+      "b2": {
+        "n": 3,
+        "med": {
+          "calls": 4,
+          "read_bytes": 9305,
+          "elapsed": 65.026,
+          "terminal_bytes": 9305,
+          "guide_bytes": 0,
+          "all_read": 9305,
+          "all_elapsed": 65.026,
+          "total_calls": 4,
+          "total_bytes": 9305,
+          "process_seconds": 0.213,
+          "bytes": 5377,
+          "argv_bytes": 232
+        },
+        "total": {
+          "calls": 11,
+          "read_bytes": 33255,
+          "elapsed": 186.132,
+          "terminal_bytes": 33255,
+          "guide_bytes": 0,
+          "all_read": 33255,
+          "all_elapsed": 186.132,
+          "total_calls": 11,
+          "total_bytes": 33255,
+          "process_seconds": 0.757,
+          "bytes": 16680,
+          "argv_bytes": 786
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 0,
+          "kit": 0,
+          "final": 3
+        }
+      },
+      "o": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 11399.0,
+          "elapsed": 57.195,
+          "terminal_bytes": 10382.0,
+          "guide_bytes": 1017.0,
+          "all_read": 11399.0,
+          "all_elapsed": 57.195,
+          "total_calls": 3.0,
+          "total_bytes": 10382.0,
+          "process_seconds": 0.3605,
+          "bytes": 5528.0,
+          "argv_bytes": 204.0
+        },
+        "total": {
+          "calls": 16,
+          "read_bytes": 63881,
+          "elapsed": 351.242,
+          "terminal_bytes": 57779,
+          "guide_bytes": 6102,
+          "all_read": 63881,
+          "all_elapsed": 351.242,
+          "total_calls": 16,
+          "total_bytes": 57779,
+          "process_seconds": 2.905,
+          "bytes": 34884,
+          "argv_bytes": 1391
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 4,
+          "final": 6
+        }
+      },
+      "o1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 11144,
+          "elapsed": 60.772,
+          "terminal_bytes": 10127,
+          "guide_bytes": 1017,
+          "all_read": 11144,
+          "all_elapsed": 60.772,
+          "total_calls": 3,
+          "total_bytes": 10127,
+          "process_seconds": 0.37,
+          "bytes": 5664,
+          "argv_bytes": 204
+        },
+        "total": {
+          "calls": 8,
+          "read_bytes": 31808,
+          "elapsed": 179.928,
+          "terminal_bytes": 28757,
+          "guide_bytes": 3051,
+          "all_read": 31808,
+          "all_elapsed": 179.928,
+          "total_calls": 8,
+          "total_bytes": 28757,
+          "process_seconds": 1.492,
+          "bytes": 17527,
+          "argv_bytes": 711
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "o2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 11654,
+          "elapsed": 53.618,
+          "terminal_bytes": 10637,
+          "guide_bytes": 1017,
+          "all_read": 11654,
+          "all_elapsed": 53.618,
+          "total_calls": 3,
+          "total_bytes": 10637,
+          "process_seconds": 0.351,
+          "bytes": 5392,
+          "argv_bytes": 204
+        },
+        "total": {
+          "calls": 8,
+          "read_bytes": 32073,
+          "elapsed": 171.314,
+          "terminal_bytes": 29022,
+          "guide_bytes": 3051,
+          "all_read": 32073,
+          "all_elapsed": 171.314,
+          "total_calls": 8,
+          "total_bytes": 29022,
+          "process_seconds": 1.413,
+          "bytes": 17357,
+          "argv_bytes": 680
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "s": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 11372.5,
+          "elapsed": 64.1935,
+          "terminal_bytes": 10255.5,
+          "guide_bytes": 1117.0,
+          "all_read": 11372.5,
+          "all_elapsed": 64.1935,
+          "total_calls": 3.0,
+          "total_bytes": 10255.5,
+          "process_seconds": 0.3415,
+          "bytes": 5306.5,
+          "argv_bytes": 240.0
+        },
+        "total": {
+          "calls": 19,
+          "read_bytes": 73293,
+          "elapsed": 368.261,
+          "terminal_bytes": 66591,
+          "guide_bytes": 6702,
+          "all_read": 73293,
+          "all_elapsed": 368.261,
+          "total_calls": 19,
+          "total_bytes": 66591,
+          "process_seconds": 2.718,
+          "bytes": 34464,
+          "argv_bytes": 1542
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 4,
+          "final": 6
+        }
+      },
+      "s1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 10893,
+          "elapsed": 63.065,
+          "terminal_bytes": 9776,
+          "guide_bytes": 1117,
+          "all_read": 10893,
+          "all_elapsed": 63.065,
+          "total_calls": 3,
+          "total_bytes": 9776,
+          "process_seconds": 0.342,
+          "bytes": 5405,
+          "argv_bytes": 204
+        },
+        "total": {
+          "calls": 8,
+          "read_bytes": 31987,
+          "elapsed": 171.593,
+          "terminal_bytes": 28636,
+          "guide_bytes": 3351,
+          "all_read": 31987,
+          "all_elapsed": 171.593,
+          "total_calls": 8,
+          "total_bytes": 28636,
+          "process_seconds": 1.28,
+          "bytes": 17083,
+          "argv_bytes": 647
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "s2": {
+        "n": 3,
+        "med": {
+          "calls": 4,
+          "read_bytes": 15410,
+          "elapsed": 70.689,
+          "terminal_bytes": 14293,
+          "guide_bytes": 1117,
+          "all_read": 15410,
+          "all_elapsed": 70.689,
+          "total_calls": 4,
+          "total_bytes": 14293,
+          "process_seconds": 0.341,
+          "bytes": 5208,
+          "argv_bytes": 276
+        },
+        "total": {
+          "calls": 11,
+          "read_bytes": 41306,
+          "elapsed": 196.668,
+          "terminal_bytes": 37955,
+          "guide_bytes": 3351,
+          "all_read": 41306,
+          "all_elapsed": 196.668,
+          "total_calls": 11,
+          "total_bytes": 37955,
+          "process_seconds": 1.438,
+          "bytes": 17381,
+          "argv_bytes": 895
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      }
     },
-    "base2": {
-      "adapter_bytes": 10731,
-      "script_sha256": "5c7cc18e54bb60fde51483283e51ab0d71f1da51e3014415776754d9df4d9ac2",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
+    "comparisons": {
+      "b": {
+        "pairs": [
+          {
+            "task": "r",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -3502,
+              "elapsed": -1.977,
+              "terminal_bytes": -2385,
+              "guide_bytes": -1117,
+              "all_read": -3502,
+              "all_elapsed": -1.977,
+              "total_calls": 0,
+              "total_bytes": -2385,
+              "process_seconds": -0.387,
+              "bytes": -702,
+              "argv_bytes": -16
+            }
+          },
+          {
+            "task": "e",
+            "round": "1",
+            "delta": {
+              "calls": 2,
+              "read_bytes": -687,
+              "elapsed": 15.619,
+              "terminal_bytes": 430,
+              "guide_bytes": -1117,
+              "all_read": 6835,
+              "all_elapsed": 22.385,
+              "total_calls": 3,
+              "total_bytes": 7952,
+              "process_seconds": -0.11,
+              "bytes": -140,
+              "argv_bytes": 151
+            }
+          },
+          {
+            "task": "p",
+            "round": "1",
+            "delta": {
+              "calls": 1,
+              "read_bytes": 4196,
+              "elapsed": -0.386,
+              "terminal_bytes": 5313,
+              "guide_bytes": -1117,
+              "all_read": 4196,
+              "all_elapsed": -0.386,
+              "total_calls": 1,
+              "total_bytes": 5313,
+              "process_seconds": -0.166,
+              "bytes": -331,
+              "argv_bytes": 3
+            }
+          },
+          {
+            "task": "r",
+            "round": "2",
+            "delta": {
+              "calls": -1,
+              "read_bytes": -8177,
+              "elapsed": -5.663,
+              "terminal_bytes": -7060,
+              "guide_bytes": -1117,
+              "all_read": -8177,
+              "all_elapsed": -5.663,
+              "total_calls": -1,
+              "total_bytes": -7060,
+              "process_seconds": -0.449,
+              "bytes": -546,
+              "argv_bytes": -88
+            }
+          },
+          {
+            "task": "e",
+            "round": "2",
+            "delta": {
+              "calls": 2,
+              "read_bytes": 6,
+              "elapsed": 4.495,
+              "terminal_bytes": 1123,
+              "guide_bytes": -1117,
+              "all_read": 6,
+              "all_elapsed": 4.495,
+              "total_calls": 2,
+              "total_bytes": 1123,
+              "process_seconds": -0.104,
+              "bytes": -388,
+              "argv_bytes": 152
+            }
+          },
+          {
+            "task": "p",
+            "round": "2",
+            "delta": {
+              "calls": -1,
+              "read_bytes": 120,
+              "elapsed": -9.368,
+              "terminal_bytes": 1237,
+              "guide_bytes": -1117,
+              "all_read": 120,
+              "all_elapsed": -9.368,
+              "total_calls": -1,
+              "total_bytes": 1237,
+              "process_seconds": -0.128,
+              "bytes": 233,
+              "argv_bytes": -173
+            }
+          }
+        ],
+        "signs": {
+          "calls": {
+            "wins": 3,
+            "ties": 1,
+            "losses": 2
+          },
+          "read_bytes": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "elapsed": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "terminal_bytes": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "guide_bytes": {
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "all_read": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "all_elapsed": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "total_calls": {
+            "wins": 3,
+            "ties": 1,
+            "losses": 2
+          },
+          "total_bytes": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "process_seconds": {
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "bytes": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "argv_bytes": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          }
         },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
+        "median_saved": {
+          "calls": 1.0,
+          "read_bytes": -2442.5,
+          "elapsed": -1.1815,
+          "terminal_bytes": -1325.5,
+          "guide_bytes": -1117.0,
+          "all_read": 824.5,
+          "all_elapsed": -0.008,
+          "total_calls": 1.0,
+          "total_bytes": 1941.5,
+          "process_seconds": -0.1395,
+          "bytes": -81.0,
+          "argv_bytes": -8.5
         },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ]
-    },
-    "skill2": {
-      "adapter_bytes": 1221,
-      "script_sha256": "5fb1f7643ba09e5481a522fc80e483455b0a09abf9a24dfb2824326f88fde910",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
+        "quality": true,
+        "stable": false
+      },
+      "o": {
+        "pairs": [
+          {
+            "task": "r",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -708,
+              "elapsed": 8.381,
+              "terminal_bytes": -608,
+              "guide_bytes": -100,
+              "all_read": -708,
+              "all_elapsed": 8.381,
+              "total_calls": 0,
+              "total_bytes": -608,
+              "process_seconds": 0.139,
+              "bytes": -16,
+              "argv_bytes": 0
+            }
+          },
+          {
+            "task": "e",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -565,
+              "elapsed": 2.247,
+              "terminal_bytes": -465,
+              "guide_bytes": -100,
+              "all_read": -565,
+              "all_elapsed": 2.247,
+              "total_calls": 0,
+              "total_bytes": -465,
+              "process_seconds": 0.045,
+              "bytes": 201,
+              "argv_bytes": 0
+            }
+          },
+          {
+            "task": "p",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": 1094,
+              "elapsed": -2.293,
+              "terminal_bytes": 1194,
+              "guide_bytes": -100,
+              "all_read": 1094,
+              "all_elapsed": -2.293,
+              "total_calls": 0,
+              "total_bytes": 1194,
+              "process_seconds": 0.028,
+              "bytes": 259,
+              "argv_bytes": 64
+            }
+          },
+          {
+            "task": "r",
+            "round": "2",
+            "delta": {
+              "calls": -1,
+              "read_bytes": -4943,
+              "elapsed": -1.792,
+              "terminal_bytes": -4843,
+              "guide_bytes": -100,
+              "all_read": -4943,
+              "all_elapsed": -1.792,
+              "total_calls": -1,
+              "total_bytes": -4843,
+              "process_seconds": -0.045,
+              "bytes": 94,
+              "argv_bytes": -72
+            }
+          },
+          {
+            "task": "e",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -575,
+              "elapsed": -2.436,
+              "terminal_bytes": -475,
+              "guide_bytes": -100,
+              "all_read": -575,
+              "all_elapsed": -2.436,
+              "total_calls": 0,
+              "total_bytes": -475,
+              "process_seconds": 0.01,
+              "bytes": -366,
+              "argv_bytes": 0
+            }
+          },
+          {
+            "task": "p",
+            "round": "2",
+            "delta": {
+              "calls": -2,
+              "read_bytes": -3715,
+              "elapsed": -21.126,
+              "terminal_bytes": -3615,
+              "guide_bytes": -100,
+              "all_read": -3715,
+              "all_elapsed": -21.126,
+              "total_calls": -2,
+              "total_bytes": -3615,
+              "process_seconds": 0.01,
+              "bytes": 248,
+              "argv_bytes": -143
+            }
+          }
+        ],
+        "signs": {
+          "calls": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 2
+          },
+          "read_bytes": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "elapsed": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "terminal_bytes": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "guide_bytes": {
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "all_read": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "all_elapsed": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "total_calls": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 2
+          },
+          "total_bytes": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "process_seconds": {
+            "wins": 5,
+            "ties": 0,
+            "losses": 1
+          },
+          "bytes": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "argv_bytes": {
+            "wins": 1,
+            "ties": 3,
+            "losses": 2
+          }
         },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
+        "median_saved": {
+          "calls": 0.0,
+          "read_bytes": 26.5,
+          "elapsed": -6.9985,
+          "terminal_bytes": 126.5,
+          "guide_bytes": -100.0,
+          "all_read": 26.5,
+          "all_elapsed": -6.9985,
+          "total_calls": 0.0,
+          "total_bytes": 126.5,
+          "process_seconds": 0.019,
+          "bytes": 221.5,
+          "argv_bytes": -36.0
         },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ],
-      "first_output": 18508,
-      "calls": 7,
-      "first_pass": true
-    },
-    "base3": {
-      "adapter_bytes": 8906,
-      "script_sha256": "a4e6a2978294147237ce5bdd3d5a924a22a5f38240a882928bfaf03662b84485",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ]
-    },
-    "skill3": {
-      "adapter_bytes": 2354,
-      "script_sha256": "da3a5fbfbac7ca0f04525aabbae37ad3a7c3dbfb336c5a8b70ca564cd21dc0f9",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ],
-      "first_output": 13663,
-      "calls": 7,
-      "first_pass": true
-    },
-    "ref1": {
-      "adapter_bytes": 9294,
-      "script_sha256": "7e0f201fb5b826fe9dd61b173f3e51657b5b8489f182f7f358abf172aba8477b",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ],
-      "first_output": 10405,
-      "calls": 4,
-      "first_pass": true
-    },
-    "ref2": {
-      "adapter_bytes": 9923,
-      "script_sha256": "567f745ea666402a560e86a7ddf917b4b909622528f75d694d75f4046ed15487",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ],
-      "first_output": 11005,
-      "calls": 3,
-      "first_pass": true
-    },
-    "ref3": {
-      "adapter_bytes": 9142,
-      "script_sha256": "eddd15d5a99f8cb3d1b821a8130e93b11f5ebb41e5e5c1a917229488a548a7d3",
-      "batches": [
-        {
-          "passed": true,
-          "indexed": 8,
-          "physical": 10,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        },
-        {
-          "passed": true,
-          "indexed": 9,
-          "physical": 11,
-          "same_directory_repeat": true
-        }
-      ],
-      "first_output": 13370,
-      "calls": 4,
-      "first_pass": true
+        "quality": true,
+        "stable": false
+      }
     }
   },
-  "units": "UTF-8 bytes",
-  "source": "Local synthetic work orders. See README.md.",
-  "description": {
-    "base": "Initial ordinary adapter, replay only",
-    "ref": "Repeated ordinary, original first output and replay",
-    "skill": "With archive-vault, original first output and replay"
-  },
-  "tasks": {
-    "1": "Literature cards",
-    "2": "Instrument quality control",
-    "3": "Shared project"
-  },
-  "faults": {
-    "baseline": {
-      "flagged_or_repaired": 2,
-      "restored": 0,
-      "normal_warnings": 0
+  "new_revision": {
+    "trials": {
+      "eb1": {
+        "calls": 4,
+        "read_bytes": 8555,
+        "elapsed": 58.825,
+        "terminal_bytes": 8555,
+        "guide_bytes": 0,
+        "all_read": 16077,
+        "all_elapsed": 65.591,
+        "total_calls": 5,
+        "total_bytes": 16077,
+        "process_seconds": 0.165,
+        "bytes": 4705,
+        "argv_bytes": 231,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "eb2": {
+        "calls": 4,
+        "read_bytes": 9305,
+        "elapsed": 55.73,
+        "terminal_bytes": 9305,
+        "guide_bytes": 0,
+        "all_read": 9305,
+        "all_elapsed": 55.73,
+        "total_calls": 4,
+        "total_bytes": 9305,
+        "process_seconds": 0.191,
+        "bytes": 4820,
+        "argv_bytes": 232,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "eo1": {
+        "calls": 2,
+        "read_bytes": 8677,
+        "elapsed": 45.453,
+        "terminal_bytes": 7660,
+        "guide_bytes": 1017,
+        "all_read": 8677,
+        "all_elapsed": 45.453,
+        "total_calls": 2,
+        "total_bytes": 7660,
+        "process_seconds": 0.32,
+        "bytes": 5046,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "eo2": {
+        "calls": 2,
+        "read_bytes": 8724,
+        "elapsed": 48.799,
+        "terminal_bytes": 7707,
+        "guide_bytes": 1017,
+        "all_read": 8724,
+        "all_elapsed": 48.799,
+        "total_calls": 2,
+        "total_bytes": 7707,
+        "process_seconds": 0.305,
+        "bytes": 4842,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "pb1": {
+        "calls": 4,
+        "read_bytes": 15089,
+        "elapsed": 62.679,
+        "terminal_bytes": 15089,
+        "guide_bytes": 0,
+        "all_read": 15089,
+        "all_elapsed": 62.679,
+        "total_calls": 4,
+        "total_bytes": 15089,
+        "process_seconds": 0.176,
+        "bytes": 5074,
+        "argv_bytes": 366,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "pb2": {
+        "calls": 4,
+        "read_bytes": 15530,
+        "elapsed": 65.376,
+        "terminal_bytes": 15530,
+        "guide_bytes": 0,
+        "all_read": 15530,
+        "all_elapsed": 65.376,
+        "total_calls": 4,
+        "total_bytes": 15530,
+        "process_seconds": 0.213,
+        "bytes": 5377,
+        "argv_bytes": 366,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "po1": {
+        "calls": 3,
+        "read_bytes": 11987,
+        "elapsed": 60.772,
+        "terminal_bytes": 10970,
+        "guide_bytes": 1017,
+        "all_read": 11987,
+        "all_elapsed": 60.772,
+        "total_calls": 3,
+        "total_bytes": 10970,
+        "process_seconds": 0.37,
+        "bytes": 5664,
+        "argv_bytes": 427,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "po2": {
+        "calls": 3,
+        "read_bytes": 11695,
+        "elapsed": 53.618,
+        "terminal_bytes": 10678,
+        "guide_bytes": 1017,
+        "all_read": 11695,
+        "all_elapsed": 53.618,
+        "total_calls": 3,
+        "total_bytes": 10678,
+        "process_seconds": 0.351,
+        "bytes": 5392,
+        "argv_bytes": 396,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "rb1": {
+        "calls": 3,
+        "read_bytes": 8350,
+        "elapsed": 63.345,
+        "terminal_bytes": 8350,
+        "guide_bytes": 0,
+        "all_read": 8350,
+        "all_elapsed": 63.345,
+        "total_calls": 3,
+        "total_bytes": 8350,
+        "process_seconds": 0.276,
+        "bytes": 6131,
+        "argv_bytes": 188,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "rb2": {
+        "calls": 3,
+        "read_bytes": 8420,
+        "elapsed": 65.026,
+        "terminal_bytes": 8420,
+        "guide_bytes": 0,
+        "all_read": 8420,
+        "all_elapsed": 65.026,
+        "total_calls": 3,
+        "total_bytes": 8420,
+        "process_seconds": 0.353,
+        "bytes": 6483,
+        "argv_bytes": 188,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "ro1": {
+        "calls": 3,
+        "read_bytes": 11144,
+        "elapsed": 73.703,
+        "terminal_bytes": 10127,
+        "guide_bytes": 1017,
+        "all_read": 11144,
+        "all_elapsed": 73.703,
+        "total_calls": 3,
+        "total_bytes": 10127,
+        "process_seconds": 0.802,
+        "bytes": 6817,
+        "argv_bytes": 204,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ro2": {
+        "calls": 3,
+        "read_bytes": 11654,
+        "elapsed": 68.897,
+        "terminal_bytes": 10637,
+        "guide_bytes": 1017,
+        "all_read": 11654,
+        "all_elapsed": 68.897,
+        "total_calls": 3,
+        "total_bytes": 10637,
+        "process_seconds": 0.757,
+        "bytes": 7123,
+        "argv_bytes": 204,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "rs1": {
+        "calls": 3,
+        "read_bytes": 11909,
+        "elapsed": 67.774,
+        "terminal_bytes": 11010,
+        "guide_bytes": 899,
+        "all_read": 11909,
+        "all_elapsed": 67.774,
+        "total_calls": 3,
+        "total_bytes": 11010,
+        "process_seconds": 0.656,
+        "bytes": 6458,
+        "argv_bytes": 204,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "es1": {
+        "calls": 3,
+        "read_bytes": 9407,
+        "elapsed": 52.347,
+        "terminal_bytes": 8508,
+        "guide_bytes": 899,
+        "all_read": 9407,
+        "all_elapsed": 52.347,
+        "total_calls": 3,
+        "total_bytes": 8508,
+        "process_seconds": 0.326,
+        "bytes": 4549,
+        "argv_bytes": 148,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "ps1": {
+        "calls": 3,
+        "read_bytes": 10607,
+        "elapsed": 61.233,
+        "terminal_bytes": 9708,
+        "guide_bytes": 899,
+        "all_read": 10607,
+        "all_elapsed": 61.233,
+        "total_calls": 3,
+        "total_bytes": 9708,
+        "process_seconds": 0.342,
+        "bytes": 5101,
+        "argv_bytes": 475,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "rs2": {
+        "calls": 3,
+        "read_bytes": 11901,
+        "elapsed": 66.24,
+        "terminal_bytes": 11002,
+        "guide_bytes": 899,
+        "all_read": 11901,
+        "all_elapsed": 66.24,
+        "total_calls": 3,
+        "total_bytes": 11002,
+        "process_seconds": 0.887,
+        "bytes": 6323,
+        "argv_bytes": 204,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          235,
+          235
+        ],
+        "held_units": [
+          242,
+          242
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "es2": {
+        "calls": 3,
+        "read_bytes": 9447,
+        "elapsed": 51.612,
+        "terminal_bytes": 8548,
+        "guide_bytes": 899,
+        "all_read": 14026,
+        "all_elapsed": 64.279,
+        "total_calls": 4,
+        "total_bytes": 13127,
+        "process_seconds": 0.308,
+        "bytes": 4610,
+        "argv_bytes": 148,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          106,
+          106
+        ],
+        "held_units": [
+          106,
+          106
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ps2": {
+        "calls": 3,
+        "read_bytes": 10402,
+        "elapsed": 57.861,
+        "terminal_bytes": 9503,
+        "guide_bytes": 899,
+        "all_read": 10402,
+        "all_elapsed": 57.861,
+        "total_calls": 3,
+        "total_bytes": 9503,
+        "process_seconds": 0.334,
+        "bytes": 4988,
+        "argv_bytes": 435,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          104,
+          104
+        ],
+        "held_units": [
+          104,
+          104
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      }
     },
-    "candidate": {
-      "flagged_or_repaired": 15,
-      "restored": 0,
-      "normal_warnings": 0
+    "arms": {
+      "b": {
+        "n": 6,
+        "med": {
+          "calls": 4.0,
+          "read_bytes": 8930.0,
+          "elapsed": 63.012,
+          "terminal_bytes": 8930.0,
+          "guide_bytes": 0.0,
+          "all_read": 12197.0,
+          "all_elapsed": 64.18549999999999,
+          "total_calls": 4.0,
+          "total_bytes": 12197.0,
+          "process_seconds": 0.202,
+          "bytes": 5225.5,
+          "argv_bytes": 231.5
+        },
+        "total": {
+          "calls": 22,
+          "read_bytes": 65249,
+          "elapsed": 370.981,
+          "terminal_bytes": 65249,
+          "guide_bytes": 0,
+          "all_read": 72771,
+          "all_elapsed": 377.747,
+          "total_calls": 23,
+          "total_bytes": 72771,
+          "process_seconds": 1.374,
+          "bytes": 32590,
+          "argv_bytes": 1571
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 0,
+          "kit": 0,
+          "final": 6
+        }
+      },
+      "b1": {
+        "n": 3,
+        "med": {
+          "calls": 4,
+          "read_bytes": 8555,
+          "elapsed": 62.679,
+          "terminal_bytes": 8555,
+          "guide_bytes": 0,
+          "all_read": 15089,
+          "all_elapsed": 63.345,
+          "total_calls": 4,
+          "total_bytes": 15089,
+          "process_seconds": 0.176,
+          "bytes": 5074,
+          "argv_bytes": 231
+        },
+        "total": {
+          "calls": 11,
+          "read_bytes": 31994,
+          "elapsed": 184.849,
+          "terminal_bytes": 31994,
+          "guide_bytes": 0,
+          "all_read": 39516,
+          "all_elapsed": 191.615,
+          "total_calls": 12,
+          "total_bytes": 39516,
+          "process_seconds": 0.617,
+          "bytes": 15910,
+          "argv_bytes": 785
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 0,
+          "kit": 0,
+          "final": 3
+        }
+      },
+      "b2": {
+        "n": 3,
+        "med": {
+          "calls": 4,
+          "read_bytes": 9305,
+          "elapsed": 65.026,
+          "terminal_bytes": 9305,
+          "guide_bytes": 0,
+          "all_read": 9305,
+          "all_elapsed": 65.026,
+          "total_calls": 4,
+          "total_bytes": 9305,
+          "process_seconds": 0.213,
+          "bytes": 5377,
+          "argv_bytes": 232
+        },
+        "total": {
+          "calls": 11,
+          "read_bytes": 33255,
+          "elapsed": 186.132,
+          "terminal_bytes": 33255,
+          "guide_bytes": 0,
+          "all_read": 33255,
+          "all_elapsed": 186.132,
+          "total_calls": 11,
+          "total_bytes": 33255,
+          "process_seconds": 0.757,
+          "bytes": 16680,
+          "argv_bytes": 786
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 0,
+          "kit": 0,
+          "final": 3
+        }
+      },
+      "o": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 11399.0,
+          "elapsed": 57.195,
+          "terminal_bytes": 10382.0,
+          "guide_bytes": 1017.0,
+          "all_read": 11399.0,
+          "all_elapsed": 57.195,
+          "total_calls": 3.0,
+          "total_bytes": 10382.0,
+          "process_seconds": 0.3605,
+          "bytes": 5528.0,
+          "argv_bytes": 204.0
+        },
+        "total": {
+          "calls": 16,
+          "read_bytes": 63881,
+          "elapsed": 351.242,
+          "terminal_bytes": 57779,
+          "guide_bytes": 6102,
+          "all_read": 63881,
+          "all_elapsed": 351.242,
+          "total_calls": 16,
+          "total_bytes": 57779,
+          "process_seconds": 2.905,
+          "bytes": 34884,
+          "argv_bytes": 1391
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 4,
+          "final": 6
+        }
+      },
+      "o1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 11144,
+          "elapsed": 60.772,
+          "terminal_bytes": 10127,
+          "guide_bytes": 1017,
+          "all_read": 11144,
+          "all_elapsed": 60.772,
+          "total_calls": 3,
+          "total_bytes": 10127,
+          "process_seconds": 0.37,
+          "bytes": 5664,
+          "argv_bytes": 204
+        },
+        "total": {
+          "calls": 8,
+          "read_bytes": 31808,
+          "elapsed": 179.928,
+          "terminal_bytes": 28757,
+          "guide_bytes": 3051,
+          "all_read": 31808,
+          "all_elapsed": 179.928,
+          "total_calls": 8,
+          "total_bytes": 28757,
+          "process_seconds": 1.492,
+          "bytes": 17527,
+          "argv_bytes": 711
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "o2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 11654,
+          "elapsed": 53.618,
+          "terminal_bytes": 10637,
+          "guide_bytes": 1017,
+          "all_read": 11654,
+          "all_elapsed": 53.618,
+          "total_calls": 3,
+          "total_bytes": 10637,
+          "process_seconds": 0.351,
+          "bytes": 5392,
+          "argv_bytes": 204
+        },
+        "total": {
+          "calls": 8,
+          "read_bytes": 32073,
+          "elapsed": 171.314,
+          "terminal_bytes": 29022,
+          "guide_bytes": 3051,
+          "all_read": 32073,
+          "all_elapsed": 171.314,
+          "total_calls": 8,
+          "total_bytes": 29022,
+          "process_seconds": 1.413,
+          "bytes": 17357,
+          "argv_bytes": 680
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "s": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 10504.5,
+          "elapsed": 59.547,
+          "terminal_bytes": 9605.5,
+          "guide_bytes": 899.0,
+          "all_read": 11254.0,
+          "all_elapsed": 62.756,
+          "total_calls": 3.0,
+          "total_bytes": 10355.0,
+          "process_seconds": 0.338,
+          "bytes": 5044.5,
+          "argv_bytes": 204.0
+        },
+        "total": {
+          "calls": 18,
+          "read_bytes": 63673,
+          "elapsed": 357.067,
+          "terminal_bytes": 58279,
+          "guide_bytes": 5394,
+          "all_read": 68252,
+          "all_elapsed": 369.734,
+          "total_calls": 19,
+          "total_bytes": 62858,
+          "process_seconds": 2.853,
+          "bytes": 32029,
+          "argv_bytes": 1614
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 3,
+          "final": 6
+        }
+      },
+      "s1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 10607,
+          "elapsed": 61.233,
+          "terminal_bytes": 9708,
+          "guide_bytes": 899,
+          "all_read": 10607,
+          "all_elapsed": 61.233,
+          "total_calls": 3,
+          "total_bytes": 9708,
+          "process_seconds": 0.342,
+          "bytes": 5101,
+          "argv_bytes": 204
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 31923,
+          "elapsed": 181.354,
+          "terminal_bytes": 29226,
+          "guide_bytes": 2697,
+          "all_read": 31923,
+          "all_elapsed": 181.354,
+          "total_calls": 9,
+          "total_bytes": 29226,
+          "process_seconds": 1.324,
+          "bytes": 16108,
+          "argv_bytes": 827
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 1,
+          "final": 3
+        }
+      },
+      "s2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 10402,
+          "elapsed": 57.861,
+          "terminal_bytes": 9503,
+          "guide_bytes": 899,
+          "all_read": 11901,
+          "all_elapsed": 64.279,
+          "total_calls": 3,
+          "total_bytes": 11002,
+          "process_seconds": 0.334,
+          "bytes": 4988,
+          "argv_bytes": 204
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 31750,
+          "elapsed": 175.713,
+          "terminal_bytes": 29053,
+          "guide_bytes": 2697,
+          "all_read": 36329,
+          "all_elapsed": 188.38,
+          "total_calls": 10,
+          "total_bytes": 33632,
+          "process_seconds": 1.529,
+          "bytes": 15921,
+          "argv_bytes": 787
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      }
     },
-    "repair": {
-      "flagged_or_repaired": 15,
-      "restored": 15,
-      "normal_warnings": 0
+    "comparisons": {
+      "b": {
+        "pairs": [
+          {
+            "task": "r",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -3559,
+              "elapsed": -4.429,
+              "terminal_bytes": -2660,
+              "guide_bytes": -899,
+              "all_read": -3559,
+              "all_elapsed": -4.429,
+              "total_calls": 0,
+              "total_bytes": -2660,
+              "process_seconds": -0.38,
+              "bytes": -327,
+              "argv_bytes": -16
+            }
+          },
+          {
+            "task": "e",
+            "round": "1",
+            "delta": {
+              "calls": 1,
+              "read_bytes": -852,
+              "elapsed": 6.478,
+              "terminal_bytes": 47,
+              "guide_bytes": -899,
+              "all_read": 6670,
+              "all_elapsed": 13.244,
+              "total_calls": 2,
+              "total_bytes": 7569,
+              "process_seconds": -0.161,
+              "bytes": 156,
+              "argv_bytes": 83
+            }
+          },
+          {
+            "task": "p",
+            "round": "1",
+            "delta": {
+              "calls": 1,
+              "read_bytes": 4482,
+              "elapsed": 1.446,
+              "terminal_bytes": 5381,
+              "guide_bytes": -899,
+              "all_read": 4482,
+              "all_elapsed": 1.446,
+              "total_calls": 1,
+              "total_bytes": 5381,
+              "process_seconds": -0.166,
+              "bytes": -27,
+              "argv_bytes": -109
+            }
+          },
+          {
+            "task": "r",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -3481,
+              "elapsed": -1.214,
+              "terminal_bytes": -2582,
+              "guide_bytes": -899,
+              "all_read": -3481,
+              "all_elapsed": -1.214,
+              "total_calls": 0,
+              "total_bytes": -2582,
+              "process_seconds": -0.534,
+              "bytes": 160,
+              "argv_bytes": -16
+            }
+          },
+          {
+            "task": "e",
+            "round": "2",
+            "delta": {
+              "calls": 1,
+              "read_bytes": -142,
+              "elapsed": 4.118,
+              "terminal_bytes": 757,
+              "guide_bytes": -899,
+              "all_read": -4721,
+              "all_elapsed": -8.549,
+              "total_calls": 0,
+              "total_bytes": -3822,
+              "process_seconds": -0.117,
+              "bytes": 210,
+              "argv_bytes": 84
+            }
+          },
+          {
+            "task": "p",
+            "round": "2",
+            "delta": {
+              "calls": 1,
+              "read_bytes": 5128,
+              "elapsed": 7.515,
+              "terminal_bytes": 6027,
+              "guide_bytes": -899,
+              "all_read": 5128,
+              "all_elapsed": 7.515,
+              "total_calls": 1,
+              "total_bytes": 6027,
+              "process_seconds": -0.121,
+              "bytes": 389,
+              "argv_bytes": -69
+            }
+          }
+        ],
+        "signs": {
+          "calls": {
+            "wins": 4,
+            "ties": 2,
+            "losses": 0
+          },
+          "read_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "elapsed": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "terminal_bytes": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "guide_bytes": {
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "all_read": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "all_elapsed": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "total_calls": {
+            "wins": 3,
+            "ties": 3,
+            "losses": 0
+          },
+          "total_bytes": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "process_seconds": {
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "bytes": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "argv_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "median_saved": {
+          "calls": 1.0,
+          "read_bytes": -1574.5,
+          "elapsed": 3.465,
+          "terminal_bytes": -675.5,
+          "guide_bytes": -899.0,
+          "all_read": 943.0,
+          "all_elapsed": 1.4295,
+          "total_calls": 1.0,
+          "total_bytes": 1842.0,
+          "process_seconds": -0.136,
+          "bytes": 181.0,
+          "argv_bytes": 27.5
+        },
+        "quality": true,
+        "stable": false
+      },
+      "o": {
+        "pairs": [
+          {
+            "task": "r",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -765,
+              "elapsed": 5.929,
+              "terminal_bytes": -883,
+              "guide_bytes": 118,
+              "all_read": -765,
+              "all_elapsed": 5.929,
+              "total_calls": 0,
+              "total_bytes": -883,
+              "process_seconds": 0.146,
+              "bytes": 359,
+              "argv_bytes": 0
+            }
+          },
+          {
+            "task": "e",
+            "round": "1",
+            "delta": {
+              "calls": -1,
+              "read_bytes": -730,
+              "elapsed": -6.894,
+              "terminal_bytes": -848,
+              "guide_bytes": 118,
+              "all_read": -730,
+              "all_elapsed": -6.894,
+              "total_calls": -1,
+              "total_bytes": -848,
+              "process_seconds": -0.006,
+              "bytes": 497,
+              "argv_bytes": -68
+            }
+          },
+          {
+            "task": "p",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": 1380,
+              "elapsed": -0.461,
+              "terminal_bytes": 1262,
+              "guide_bytes": 118,
+              "all_read": 1380,
+              "all_elapsed": -0.461,
+              "total_calls": 0,
+              "total_bytes": 1262,
+              "process_seconds": 0.028,
+              "bytes": 563,
+              "argv_bytes": -48
+            }
+          },
+          {
+            "task": "r",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -247,
+              "elapsed": 2.657,
+              "terminal_bytes": -365,
+              "guide_bytes": 118,
+              "all_read": -247,
+              "all_elapsed": 2.657,
+              "total_calls": 0,
+              "total_bytes": -365,
+              "process_seconds": -0.13,
+              "bytes": 800,
+              "argv_bytes": 0
+            }
+          },
+          {
+            "task": "e",
+            "round": "2",
+            "delta": {
+              "calls": -1,
+              "read_bytes": -723,
+              "elapsed": -2.813,
+              "terminal_bytes": -841,
+              "guide_bytes": 118,
+              "all_read": -5302,
+              "all_elapsed": -15.48,
+              "total_calls": -2,
+              "total_bytes": -5420,
+              "process_seconds": -0.003,
+              "bytes": 232,
+              "argv_bytes": -68
+            }
+          },
+          {
+            "task": "p",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": 1293,
+              "elapsed": -4.243,
+              "terminal_bytes": 1175,
+              "guide_bytes": 118,
+              "all_read": 1293,
+              "all_elapsed": -4.243,
+              "total_calls": 0,
+              "total_bytes": 1175,
+              "process_seconds": 0.017,
+              "bytes": 404,
+              "argv_bytes": -39
+            }
+          }
+        ],
+        "signs": {
+          "calls": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 2
+          },
+          "read_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "elapsed": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "terminal_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "guide_bytes": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 0
+          },
+          "all_read": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "all_elapsed": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "total_calls": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 2
+          },
+          "total_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "process_seconds": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "bytes": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 0
+          },
+          "argv_bytes": {
+            "wins": 0,
+            "ties": 2,
+            "losses": 4
+          }
+        },
+        "median_saved": {
+          "calls": 0.0,
+          "read_bytes": 894.5,
+          "elapsed": -2.352,
+          "terminal_bytes": 776.5,
+          "guide_bytes": 118.0,
+          "all_read": 145.0,
+          "all_elapsed": -5.561,
+          "total_calls": 0.0,
+          "total_bytes": 27.0,
+          "process_seconds": 0.0225,
+          "bytes": 483.5,
+          "argv_bytes": 0.0
+        },
+        "quality": true,
+        "stable": false
+      }
+    }
+  },
+  "legacy_initial": {
+    "trials": {
+      "gs1": {
+        "calls": 2,
+        "read_bytes": 10699,
+        "elapsed": 36.103,
+        "terminal_bytes": 9582,
+        "guide_bytes": 1117,
+        "all_read": 10699,
+        "all_elapsed": 36.103,
+        "total_calls": 2,
+        "total_bytes": 9582,
+        "process_seconds": 0.34,
+        "bytes": 4638,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ms1": {
+        "calls": 3,
+        "read_bytes": 27980,
+        "elapsed": 59.844,
+        "terminal_bytes": 26863,
+        "guide_bytes": 1117,
+        "all_read": 27980,
+        "all_elapsed": 59.844,
+        "total_calls": 3,
+        "total_bytes": 26863,
+        "process_seconds": 0.312,
+        "bytes": 5622,
+        "argv_bytes": 153,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fs1": {
+        "calls": 3,
+        "read_bytes": 14322,
+        "elapsed": 60.738,
+        "terminal_bytes": 13205,
+        "guide_bytes": 1117,
+        "all_read": 14322,
+        "all_elapsed": 60.738,
+        "total_calls": 3,
+        "total_bytes": 13205,
+        "process_seconds": 0.391,
+        "bytes": 5842,
+        "argv_bytes": 466,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "gs2": {
+        "calls": 2,
+        "read_bytes": 10666,
+        "elapsed": 36.609,
+        "terminal_bytes": 9549,
+        "guide_bytes": 1117,
+        "all_read": 10666,
+        "all_elapsed": 36.609,
+        "total_calls": 2,
+        "total_bytes": 9549,
+        "process_seconds": 0.337,
+        "bytes": 4330,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ms2": {
+        "calls": 3,
+        "read_bytes": 27985,
+        "elapsed": 57.471,
+        "terminal_bytes": 26868,
+        "guide_bytes": 1117,
+        "all_read": 34360,
+        "all_elapsed": 66.121,
+        "total_calls": 4,
+        "total_bytes": 33243,
+        "process_seconds": 0.316,
+        "bytes": 5730,
+        "argv_bytes": 153,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fs2": {
+        "calls": 4,
+        "read_bytes": 13945,
+        "elapsed": 65.909,
+        "terminal_bytes": 12828,
+        "guide_bytes": 1117,
+        "all_read": 13945,
+        "all_elapsed": 65.909,
+        "total_calls": 4,
+        "total_bytes": 12828,
+        "process_seconds": 0.461,
+        "bytes": 5319,
+        "argv_bytes": 313,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "go1": {
+        "calls": 2,
+        "read_bytes": 10041,
+        "elapsed": 43.505,
+        "terminal_bytes": 9024,
+        "guide_bytes": 1017,
+        "all_read": 10041,
+        "all_elapsed": 43.505,
+        "total_calls": 2,
+        "total_bytes": 9024,
+        "process_seconds": 0.353,
+        "bytes": 4357,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "mo1": {
+        "calls": 3,
+        "read_bytes": 15263,
+        "elapsed": 55.858,
+        "terminal_bytes": 14246,
+        "guide_bytes": 1017,
+        "all_read": 15263,
+        "all_elapsed": 55.858,
+        "total_calls": 3,
+        "total_bytes": 14246,
+        "process_seconds": 0.424,
+        "bytes": 5165,
+        "argv_bytes": 250,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fo1": {
+        "calls": 4,
+        "read_bytes": 14987,
+        "elapsed": 63.821,
+        "terminal_bytes": 13970,
+        "guide_bytes": 1017,
+        "all_read": 14987,
+        "all_elapsed": 63.821,
+        "total_calls": 4,
+        "total_bytes": 13970,
+        "process_seconds": 0.431,
+        "bytes": 5159,
+        "argv_bytes": 315,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "go2": {
+        "calls": 2,
+        "read_bytes": 10049,
+        "elapsed": 46.01,
+        "terminal_bytes": 9032,
+        "guide_bytes": 1017,
+        "all_read": 10049,
+        "all_elapsed": 46.01,
+        "total_calls": 2,
+        "total_bytes": 9032,
+        "process_seconds": 0.356,
+        "bytes": 4801,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "mo2": {
+        "calls": 3,
+        "read_bytes": 17655,
+        "elapsed": 46.304,
+        "terminal_bytes": 16638,
+        "guide_bytes": 1017,
+        "all_read": 17655,
+        "all_elapsed": 46.304,
+        "total_calls": 3,
+        "total_bytes": 16638,
+        "process_seconds": 0.314,
+        "bytes": 4660,
+        "argv_bytes": 136,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fo2": {
+        "calls": 4,
+        "read_bytes": 14005,
+        "elapsed": 69.096,
+        "terminal_bytes": 12988,
+        "guide_bytes": 1017,
+        "all_read": 14005,
+        "all_elapsed": 69.096,
+        "total_calls": 4,
+        "total_bytes": 12988,
+        "process_seconds": 0.489,
+        "bytes": 5226,
+        "argv_bytes": 1342,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      }
+    },
+    "arms": {
+      "o": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 14496.0,
+          "elapsed": 51.081,
+          "terminal_bytes": 13479.0,
+          "guide_bytes": 1017.0,
+          "all_read": 14496.0,
+          "all_elapsed": 51.081,
+          "total_calls": 3.0,
+          "total_bytes": 13479.0,
+          "process_seconds": 0.39,
+          "bytes": 4980.0,
+          "argv_bytes": 193.0
+        },
+        "total": {
+          "calls": 18,
+          "read_bytes": 82000,
+          "elapsed": 324.594,
+          "terminal_bytes": 75898,
+          "guide_bytes": 6102,
+          "all_read": 82000,
+          "all_elapsed": 324.594,
+          "total_calls": 18,
+          "total_bytes": 75898,
+          "process_seconds": 2.367,
+          "bytes": 29368,
+          "argv_bytes": 2203
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 4,
+          "final": 6
+        }
+      },
+      "o1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 14987,
+          "elapsed": 55.858,
+          "terminal_bytes": 13970,
+          "guide_bytes": 1017,
+          "all_read": 14987,
+          "all_elapsed": 55.858,
+          "total_calls": 3,
+          "total_bytes": 13970,
+          "process_seconds": 0.424,
+          "bytes": 5159,
+          "argv_bytes": 250
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 40291,
+          "elapsed": 163.184,
+          "terminal_bytes": 37240,
+          "guide_bytes": 3051,
+          "all_read": 40291,
+          "all_elapsed": 163.184,
+          "total_calls": 9,
+          "total_bytes": 37240,
+          "process_seconds": 1.208,
+          "bytes": 14681,
+          "argv_bytes": 645
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "o2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 14005,
+          "elapsed": 46.304,
+          "terminal_bytes": 12988,
+          "guide_bytes": 1017,
+          "all_read": 14005,
+          "all_elapsed": 46.304,
+          "total_calls": 3,
+          "total_bytes": 12988,
+          "process_seconds": 0.356,
+          "bytes": 4801,
+          "argv_bytes": 136
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 41709,
+          "elapsed": 161.41,
+          "terminal_bytes": 38658,
+          "guide_bytes": 3051,
+          "all_read": 41709,
+          "all_elapsed": 161.41,
+          "total_calls": 9,
+          "total_bytes": 38658,
+          "process_seconds": 1.159,
+          "bytes": 14687,
+          "argv_bytes": 1558
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "s": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 14133.5,
+          "elapsed": 58.6575,
+          "terminal_bytes": 13016.5,
+          "guide_bytes": 1117.0,
+          "all_read": 14133.5,
+          "all_elapsed": 60.291,
+          "total_calls": 3.0,
+          "total_bytes": 13016.5,
+          "process_seconds": 0.3385,
+          "bytes": 5470.5,
+          "argv_bytes": 153.0
+        },
+        "total": {
+          "calls": 17,
+          "read_bytes": 105597,
+          "elapsed": 316.674,
+          "terminal_bytes": 98895,
+          "guide_bytes": 6702,
+          "all_read": 111972,
+          "all_elapsed": 325.324,
+          "total_calls": 18,
+          "total_bytes": 105270,
+          "process_seconds": 2.157,
+          "bytes": 31481,
+          "argv_bytes": 1245
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 4,
+          "final": 6
+        }
+      },
+      "s1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 14322,
+          "elapsed": 59.844,
+          "terminal_bytes": 13205,
+          "guide_bytes": 1117,
+          "all_read": 14322,
+          "all_elapsed": 59.844,
+          "total_calls": 3,
+          "total_bytes": 13205,
+          "process_seconds": 0.34,
+          "bytes": 5622,
+          "argv_bytes": 153
+        },
+        "total": {
+          "calls": 8,
+          "read_bytes": 53001,
+          "elapsed": 156.685,
+          "terminal_bytes": 49650,
+          "guide_bytes": 3351,
+          "all_read": 53001,
+          "all_elapsed": 156.685,
+          "total_calls": 8,
+          "total_bytes": 49650,
+          "process_seconds": 1.043,
+          "bytes": 16102,
+          "argv_bytes": 699
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "s2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 13945,
+          "elapsed": 57.471,
+          "terminal_bytes": 12828,
+          "guide_bytes": 1117,
+          "all_read": 13945,
+          "all_elapsed": 65.909,
+          "total_calls": 4,
+          "total_bytes": 12828,
+          "process_seconds": 0.337,
+          "bytes": 5319,
+          "argv_bytes": 153
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 52596,
+          "elapsed": 159.989,
+          "terminal_bytes": 49245,
+          "guide_bytes": 3351,
+          "all_read": 58971,
+          "all_elapsed": 168.639,
+          "total_calls": 10,
+          "total_bytes": 55620,
+          "process_seconds": 1.114,
+          "bytes": 15379,
+          "argv_bytes": 546
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      }
+    },
+    "comparisons": {
+      "o": {
+        "pairs": [
+          {
+            "task": "g",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -658,
+              "elapsed": 7.402,
+              "terminal_bytes": -558,
+              "guide_bytes": -100,
+              "all_read": -658,
+              "all_elapsed": 7.402,
+              "total_calls": 0,
+              "total_bytes": -558,
+              "process_seconds": 0.013,
+              "bytes": -281,
+              "argv_bytes": 0
+            }
+          },
+          {
+            "task": "m",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -12717,
+              "elapsed": -3.986,
+              "terminal_bytes": -12617,
+              "guide_bytes": -100,
+              "all_read": -12717,
+              "all_elapsed": -3.986,
+              "total_calls": 0,
+              "total_bytes": -12617,
+              "process_seconds": 0.112,
+              "bytes": -457,
+              "argv_bytes": 97
+            }
+          },
+          {
+            "task": "f",
+            "round": "1",
+            "delta": {
+              "calls": 1,
+              "read_bytes": 665,
+              "elapsed": 3.083,
+              "terminal_bytes": 765,
+              "guide_bytes": -100,
+              "all_read": 665,
+              "all_elapsed": 3.083,
+              "total_calls": 1,
+              "total_bytes": 765,
+              "process_seconds": 0.04,
+              "bytes": -683,
+              "argv_bytes": -151
+            }
+          },
+          {
+            "task": "g",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -617,
+              "elapsed": 9.401,
+              "terminal_bytes": -517,
+              "guide_bytes": -100,
+              "all_read": -617,
+              "all_elapsed": 9.401,
+              "total_calls": 0,
+              "total_bytes": -517,
+              "process_seconds": 0.019,
+              "bytes": 471,
+              "argv_bytes": 0
+            }
+          },
+          {
+            "task": "m",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -10330,
+              "elapsed": -11.167,
+              "terminal_bytes": -10230,
+              "guide_bytes": -100,
+              "all_read": -16705,
+              "all_elapsed": -19.817,
+              "total_calls": -1,
+              "total_bytes": -16605,
+              "process_seconds": -0.002,
+              "bytes": -1070,
+              "argv_bytes": -17
+            }
+          },
+          {
+            "task": "f",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": 60,
+              "elapsed": 3.187,
+              "terminal_bytes": 160,
+              "guide_bytes": -100,
+              "all_read": 60,
+              "all_elapsed": 3.187,
+              "total_calls": 0,
+              "total_bytes": 160,
+              "process_seconds": 0.028,
+              "bytes": -93,
+              "argv_bytes": 1029
+            }
+          }
+        ],
+        "signs": {
+          "calls": {
+            "wins": 1,
+            "ties": 5,
+            "losses": 0
+          },
+          "read_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "elapsed": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "terminal_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "guide_bytes": {
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "all_read": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "all_elapsed": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "total_calls": {
+            "wins": 1,
+            "ties": 4,
+            "losses": 1
+          },
+          "total_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "process_seconds": {
+            "wins": 5,
+            "ties": 0,
+            "losses": 1
+          },
+          "bytes": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "argv_bytes": {
+            "wins": 2,
+            "ties": 2,
+            "losses": 2
+          }
+        },
+        "median_saved": {
+          "calls": 0.0,
+          "read_bytes": 362.5,
+          "elapsed": -7.5765,
+          "terminal_bytes": 462.5,
+          "guide_bytes": -100.0,
+          "all_read": 362.5,
+          "all_elapsed": -9.21,
+          "total_calls": 0.0,
+          "total_bytes": 462.5,
+          "process_seconds": 0.0515,
+          "bytes": -490.5,
+          "argv_bytes": 40.0
+        },
+        "quality": true,
+        "stable": false
+      }
+    }
+  },
+  "legacy_revision": {
+    "trials": {
+      "gs1": {
+        "calls": 3,
+        "read_bytes": 12987,
+        "elapsed": 52.482,
+        "terminal_bytes": 12088,
+        "guide_bytes": 899,
+        "all_read": 12987,
+        "all_elapsed": 52.482,
+        "total_calls": 3,
+        "total_bytes": 12088,
+        "process_seconds": 0.472,
+        "bytes": 4564,
+        "argv_bytes": 177,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ms1": {
+        "calls": 3,
+        "read_bytes": 15932,
+        "elapsed": 54.515,
+        "terminal_bytes": 15033,
+        "guide_bytes": 899,
+        "all_read": 15932,
+        "all_elapsed": 54.515,
+        "total_calls": 3,
+        "total_bytes": 15033,
+        "process_seconds": 0.305,
+        "bytes": 5312,
+        "argv_bytes": 143,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fs1": {
+        "calls": 3,
+        "read_bytes": 11737,
+        "elapsed": 59.677,
+        "terminal_bytes": 10838,
+        "guide_bytes": 899,
+        "all_read": 20074,
+        "all_elapsed": 66.635,
+        "total_calls": 4,
+        "total_bytes": 19175,
+        "process_seconds": 0.39,
+        "bytes": 5704,
+        "argv_bytes": 118,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "gs2": {
+        "calls": 3,
+        "read_bytes": 13241,
+        "elapsed": 71.879,
+        "terminal_bytes": 12342,
+        "guide_bytes": 899,
+        "all_read": 13241,
+        "all_elapsed": 71.879,
+        "total_calls": 3,
+        "total_bytes": 12342,
+        "process_seconds": 0.395,
+        "bytes": 4885,
+        "argv_bytes": 177,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "ms2": {
+        "calls": 3,
+        "read_bytes": 15753,
+        "elapsed": 51.854,
+        "terminal_bytes": 14854,
+        "guide_bytes": 899,
+        "all_read": 15753,
+        "all_elapsed": 51.854,
+        "total_calls": 3,
+        "total_bytes": 14854,
+        "process_seconds": 0.332,
+        "bytes": 5116,
+        "argv_bytes": 240,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fs2": {
+        "calls": 3,
+        "read_bytes": 11606,
+        "elapsed": 54.344,
+        "terminal_bytes": 10707,
+        "guide_bytes": 899,
+        "all_read": 11606,
+        "all_elapsed": 54.344,
+        "total_calls": 3,
+        "total_bytes": 10707,
+        "process_seconds": 0.364,
+        "bytes": 5568,
+        "argv_bytes": 118,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "go1": {
+        "calls": 2,
+        "read_bytes": 10041,
+        "elapsed": 43.505,
+        "terminal_bytes": 9024,
+        "guide_bytes": 1017,
+        "all_read": 10041,
+        "all_elapsed": 43.505,
+        "total_calls": 2,
+        "total_bytes": 9024,
+        "process_seconds": 0.353,
+        "bytes": 4357,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "mo1": {
+        "calls": 3,
+        "read_bytes": 15263,
+        "elapsed": 55.858,
+        "terminal_bytes": 14246,
+        "guide_bytes": 1017,
+        "all_read": 15263,
+        "all_elapsed": 55.858,
+        "total_calls": 3,
+        "total_bytes": 14246,
+        "process_seconds": 0.424,
+        "bytes": 5165,
+        "argv_bytes": 250,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fo1": {
+        "calls": 4,
+        "read_bytes": 14987,
+        "elapsed": 63.821,
+        "terminal_bytes": 13970,
+        "guide_bytes": 1017,
+        "all_read": 14987,
+        "all_elapsed": 63.821,
+        "total_calls": 4,
+        "total_bytes": 13970,
+        "process_seconds": 0.431,
+        "bytes": 5159,
+        "argv_bytes": 315,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "go2": {
+        "calls": 2,
+        "read_bytes": 10049,
+        "elapsed": 46.01,
+        "terminal_bytes": 9032,
+        "guide_bytes": 1017,
+        "all_read": 10049,
+        "all_elapsed": 46.01,
+        "total_calls": 2,
+        "total_bytes": 9032,
+        "process_seconds": 0.356,
+        "bytes": 4801,
+        "argv_bytes": 80,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      },
+      "mo2": {
+        "calls": 3,
+        "read_bytes": 17655,
+        "elapsed": 46.304,
+        "terminal_bytes": 16638,
+        "guide_bytes": 1017,
+        "all_read": 17655,
+        "all_elapsed": 46.304,
+        "total_calls": 3,
+        "total_bytes": 16638,
+        "process_seconds": 0.314,
+        "bytes": 4660,
+        "argv_bytes": 136,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fo2": {
+        "calls": 4,
+        "read_bytes": 14005,
+        "elapsed": 69.096,
+        "terminal_bytes": 12988,
+        "guide_bytes": 1017,
+        "all_read": 14005,
+        "all_elapsed": 69.096,
+        "total_calls": 4,
+        "total_bytes": 12988,
+        "process_seconds": 0.489,
+        "bytes": 5226,
+        "argv_bytes": 1342,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": true,
+        "kit": true,
+        "replayed": true,
+        "final": true
+      }
+    },
+    "arms": {
+      "o": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 14496.0,
+          "elapsed": 51.081,
+          "terminal_bytes": 13479.0,
+          "guide_bytes": 1017.0,
+          "all_read": 14496.0,
+          "all_elapsed": 51.081,
+          "total_calls": 3.0,
+          "total_bytes": 13479.0,
+          "process_seconds": 0.39,
+          "bytes": 4980.0,
+          "argv_bytes": 193.0
+        },
+        "total": {
+          "calls": 18,
+          "read_bytes": 82000,
+          "elapsed": 324.594,
+          "terminal_bytes": 75898,
+          "guide_bytes": 6102,
+          "all_read": 82000,
+          "all_elapsed": 324.594,
+          "total_calls": 18,
+          "total_bytes": 75898,
+          "process_seconds": 2.367,
+          "bytes": 29368,
+          "argv_bytes": 2203
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 4,
+          "final": 6
+        }
+      },
+      "o1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 14987,
+          "elapsed": 55.858,
+          "terminal_bytes": 13970,
+          "guide_bytes": 1017,
+          "all_read": 14987,
+          "all_elapsed": 55.858,
+          "total_calls": 3,
+          "total_bytes": 13970,
+          "process_seconds": 0.424,
+          "bytes": 5159,
+          "argv_bytes": 250
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 40291,
+          "elapsed": 163.184,
+          "terminal_bytes": 37240,
+          "guide_bytes": 3051,
+          "all_read": 40291,
+          "all_elapsed": 163.184,
+          "total_calls": 9,
+          "total_bytes": 37240,
+          "process_seconds": 1.208,
+          "bytes": 14681,
+          "argv_bytes": 645
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "o2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 14005,
+          "elapsed": 46.304,
+          "terminal_bytes": 12988,
+          "guide_bytes": 1017,
+          "all_read": 14005,
+          "all_elapsed": 46.304,
+          "total_calls": 3,
+          "total_bytes": 12988,
+          "process_seconds": 0.356,
+          "bytes": 4801,
+          "argv_bytes": 136
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 41709,
+          "elapsed": 161.41,
+          "terminal_bytes": 38658,
+          "guide_bytes": 3051,
+          "all_read": 41709,
+          "all_elapsed": 161.41,
+          "total_calls": 9,
+          "total_bytes": 38658,
+          "process_seconds": 1.159,
+          "bytes": 14687,
+          "argv_bytes": 1558
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "s": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "read_bytes": 13114.0,
+          "elapsed": 54.429500000000004,
+          "terminal_bytes": 12215.0,
+          "guide_bytes": 899.0,
+          "all_read": 14497.0,
+          "all_elapsed": 54.429500000000004,
+          "total_calls": 3.0,
+          "total_bytes": 13598.0,
+          "process_seconds": 0.377,
+          "bytes": 5214.0,
+          "argv_bytes": 160.0
+        },
+        "total": {
+          "calls": 18,
+          "read_bytes": 81256,
+          "elapsed": 344.751,
+          "terminal_bytes": 75862,
+          "guide_bytes": 5394,
+          "all_read": 89593,
+          "all_elapsed": 351.709,
+          "total_calls": 19,
+          "total_bytes": 84199,
+          "process_seconds": 2.258,
+          "bytes": 31149,
+          "argv_bytes": 973
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 6,
+          "kit": 4,
+          "final": 6
+        }
+      },
+      "s1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 12987,
+          "elapsed": 54.515,
+          "terminal_bytes": 12088,
+          "guide_bytes": 899,
+          "all_read": 15932,
+          "all_elapsed": 54.515,
+          "total_calls": 3,
+          "total_bytes": 15033,
+          "process_seconds": 0.39,
+          "bytes": 5312,
+          "argv_bytes": 143
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 40656,
+          "elapsed": 166.674,
+          "terminal_bytes": 37959,
+          "guide_bytes": 2697,
+          "all_read": 48993,
+          "all_elapsed": 173.632,
+          "total_calls": 10,
+          "total_bytes": 46296,
+          "process_seconds": 1.167,
+          "bytes": 15580,
+          "argv_bytes": 438
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      },
+      "s2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "read_bytes": 13241,
+          "elapsed": 54.344,
+          "terminal_bytes": 12342,
+          "guide_bytes": 899,
+          "all_read": 13241,
+          "all_elapsed": 54.344,
+          "total_calls": 3,
+          "total_bytes": 12342,
+          "process_seconds": 0.364,
+          "bytes": 5116,
+          "argv_bytes": 177
+        },
+        "total": {
+          "calls": 9,
+          "read_bytes": 40600,
+          "elapsed": 178.077,
+          "terminal_bytes": 37903,
+          "guide_bytes": 2697,
+          "all_read": 40600,
+          "all_elapsed": 178.077,
+          "total_calls": 9,
+          "total_bytes": 37903,
+          "process_seconds": 1.091,
+          "bytes": 15569,
+          "argv_bytes": 535
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 3,
+          "kit": 2,
+          "final": 3
+        }
+      }
+    },
+    "comparisons": {
+      "o": {
+        "pairs": [
+          {
+            "task": "g",
+            "round": "1",
+            "delta": {
+              "calls": -1,
+              "read_bytes": -2946,
+              "elapsed": -8.977,
+              "terminal_bytes": -3064,
+              "guide_bytes": 118,
+              "all_read": -2946,
+              "all_elapsed": -8.977,
+              "total_calls": -1,
+              "total_bytes": -3064,
+              "process_seconds": -0.119,
+              "bytes": -207,
+              "argv_bytes": -97
+            }
+          },
+          {
+            "task": "m",
+            "round": "1",
+            "delta": {
+              "calls": 0,
+              "read_bytes": -669,
+              "elapsed": 1.343,
+              "terminal_bytes": -787,
+              "guide_bytes": 118,
+              "all_read": -669,
+              "all_elapsed": 1.343,
+              "total_calls": 0,
+              "total_bytes": -787,
+              "process_seconds": 0.119,
+              "bytes": -147,
+              "argv_bytes": 107
+            }
+          },
+          {
+            "task": "f",
+            "round": "1",
+            "delta": {
+              "calls": 1,
+              "read_bytes": 3250,
+              "elapsed": 4.144,
+              "terminal_bytes": 3132,
+              "guide_bytes": 118,
+              "all_read": -5087,
+              "all_elapsed": -2.814,
+              "total_calls": 0,
+              "total_bytes": -5205,
+              "process_seconds": 0.041,
+              "bytes": -545,
+              "argv_bytes": 197
+            }
+          },
+          {
+            "task": "g",
+            "round": "2",
+            "delta": {
+              "calls": -1,
+              "read_bytes": -3192,
+              "elapsed": -25.869,
+              "terminal_bytes": -3310,
+              "guide_bytes": 118,
+              "all_read": -3192,
+              "all_elapsed": -25.869,
+              "total_calls": -1,
+              "total_bytes": -3310,
+              "process_seconds": -0.039,
+              "bytes": -84,
+              "argv_bytes": -97
+            }
+          },
+          {
+            "task": "m",
+            "round": "2",
+            "delta": {
+              "calls": 0,
+              "read_bytes": 1902,
+              "elapsed": -5.55,
+              "terminal_bytes": 1784,
+              "guide_bytes": 118,
+              "all_read": 1902,
+              "all_elapsed": -5.55,
+              "total_calls": 0,
+              "total_bytes": 1784,
+              "process_seconds": -0.018,
+              "bytes": -456,
+              "argv_bytes": -104
+            }
+          },
+          {
+            "task": "f",
+            "round": "2",
+            "delta": {
+              "calls": 1,
+              "read_bytes": 2399,
+              "elapsed": 14.752,
+              "terminal_bytes": 2281,
+              "guide_bytes": 118,
+              "all_read": 2399,
+              "all_elapsed": 14.752,
+              "total_calls": 1,
+              "total_bytes": 2281,
+              "process_seconds": 0.125,
+              "bytes": -342,
+              "argv_bytes": 1224
+            }
+          }
+        ],
+        "signs": {
+          "calls": {
+            "wins": 2,
+            "ties": 2,
+            "losses": 2
+          },
+          "read_bytes": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "elapsed": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "terminal_bytes": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "guide_bytes": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 0
+          },
+          "all_read": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "all_elapsed": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "total_calls": {
+            "wins": 1,
+            "ties": 3,
+            "losses": 2
+          },
+          "total_bytes": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "process_seconds": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "bytes": {
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "argv_bytes": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          }
+        },
+        "median_saved": {
+          "calls": 0.0,
+          "read_bytes": 1382.0,
+          "elapsed": -3.3485,
+          "terminal_bytes": 1264.0,
+          "guide_bytes": 118.0,
+          "all_read": -1.0,
+          "all_elapsed": -3.3485,
+          "total_calls": 0.0,
+          "total_bytes": -119.0,
+          "process_seconds": 0.013,
+          "bytes": -234.0,
+          "argv_bytes": 33.0
+        },
+        "quality": true,
+        "stable": false
+      }
+    }
+  },
+  "legacy_ordinary": {
+    "trials": {
+      "gb1": {
+        "calls": 3,
+        "terminal_bytes": 11846,
+        "elapsed": 47.519,
+        "total_calls": 5,
+        "total_bytes": 26174,
+        "process_seconds": 0.156,
+        "bytes": 4573,
+        "argv_bytes": 152,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "mb1": {
+        "calls": 3,
+        "terminal_bytes": 17995,
+        "elapsed": 48.193,
+        "total_calls": 4,
+        "total_bytes": 18944,
+        "process_seconds": 0.15,
+        "bytes": 5062,
+        "argv_bytes": 120,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fb1": {
+        "calls": 4,
+        "terminal_bytes": 11146,
+        "elapsed": 67.103,
+        "total_calls": 5,
+        "total_bytes": 15024,
+        "process_seconds": 0.163,
+        "bytes": 5596,
+        "argv_bytes": 296,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "gb2": {
+        "calls": 3,
+        "terminal_bytes": 11855,
+        "elapsed": 55.922,
+        "total_calls": 3,
+        "total_bytes": 11855,
+        "process_seconds": 0.157,
+        "bytes": 4607,
+        "argv_bytes": 155,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          123,
+          123
+        ],
+        "held_units": [
+          123,
+          123
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "mb2": {
+        "calls": 3,
+        "terminal_bytes": 18019,
+        "elapsed": 55.568,
+        "total_calls": 3,
+        "total_bytes": 18019,
+        "process_seconds": 0.216,
+        "bytes": 5470,
+        "argv_bytes": 120,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          113,
+          113
+        ],
+        "held_units": [
+          113,
+          113
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      },
+      "fb2": {
+        "calls": 4,
+        "terminal_bytes": 13546,
+        "elapsed": 62.13,
+        "total_calls": 4,
+        "total_bytes": 13546,
+        "process_seconds": 0.193,
+        "bytes": 5528,
+        "argv_bytes": 320,
+        "formal_count": 1,
+        "first": true,
+        "held": true,
+        "first_units": [
+          148,
+          148
+        ],
+        "held_units": [
+          148,
+          148
+        ],
+        "audit": true,
+        "verify": false,
+        "kit": false,
+        "replayed": true,
+        "final": true
+      }
+    },
+    "arms": {
+      "b": {
+        "n": 6,
+        "med": {
+          "calls": 3.0,
+          "terminal_bytes": 12700.5,
+          "elapsed": 55.745,
+          "total_calls": 4.0,
+          "total_bytes": 16521.5,
+          "process_seconds": 0.16,
+          "bytes": 5266.0,
+          "argv_bytes": 153.5
+        },
+        "total": {
+          "calls": 20,
+          "terminal_bytes": 84407,
+          "elapsed": 336.435,
+          "total_calls": 24,
+          "total_bytes": 103562,
+          "process_seconds": 1.035,
+          "bytes": 30836,
+          "argv_bytes": 1163
+        },
+        "passed": {
+          "first": 6,
+          "held": 6,
+          "audit": 6,
+          "replayed": 6,
+          "verify": 0,
+          "kit": 0,
+          "final": 6
+        }
+      },
+      "b1": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "terminal_bytes": 11846,
+          "elapsed": 48.193,
+          "total_calls": 5,
+          "total_bytes": 18944,
+          "process_seconds": 0.156,
+          "bytes": 5062,
+          "argv_bytes": 152
+        },
+        "total": {
+          "calls": 10,
+          "terminal_bytes": 40987,
+          "elapsed": 162.815,
+          "total_calls": 14,
+          "total_bytes": 60142,
+          "process_seconds": 0.469,
+          "bytes": 15231,
+          "argv_bytes": 568
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 0,
+          "kit": 0,
+          "final": 3
+        }
+      },
+      "b2": {
+        "n": 3,
+        "med": {
+          "calls": 3,
+          "terminal_bytes": 13546,
+          "elapsed": 55.922,
+          "total_calls": 3,
+          "total_bytes": 13546,
+          "process_seconds": 0.193,
+          "bytes": 5470,
+          "argv_bytes": 155
+        },
+        "total": {
+          "calls": 10,
+          "terminal_bytes": 43420,
+          "elapsed": 173.62,
+          "total_calls": 10,
+          "total_bytes": 43420,
+          "process_seconds": 0.566,
+          "bytes": 15605,
+          "argv_bytes": 595
+        },
+        "passed": {
+          "first": 3,
+          "held": 3,
+          "audit": 3,
+          "replayed": 3,
+          "verify": 0,
+          "kit": 0,
+          "final": 3
+        }
+      }
+    }
+  },
+  "checks": {
+    "new": {
+      "rs1": {
+        "verified": true,
+        "matches": 39,
+        "sources": 78
+      },
+      "es1": {
+        "verified": true,
+        "matches": 3,
+        "sources": 5
+      },
+      "ps1": {
+        "verified": true,
+        "matches": 4,
+        "sources": 4,
+        "timestamp_only_0": 6,
+        "vs_first_timestamp_only": 6,
+        "timestamp_only_1": 6
+      },
+      "rs2": {
+        "verified": true,
+        "matches": 39,
+        "sources": 78
+      },
+      "es2": {
+        "verified": true,
+        "matches": 3,
+        "sources": 5
+      },
+      "ps2": {
+        "verified": true,
+        "matches": 4,
+        "sources": 4
+      }
+    },
+    "legacy": {
+      "gs1": {
+        "verified": true,
+        "matches": 13,
+        "sources": 17
+      },
+      "ms1": {
+        "verified": true,
+        "matches": 15,
+        "sources": 18
+      },
+      "fs1": {
+        "verified": true,
+        "matches": 14,
+        "sources": 17
+      },
+      "gs2": {
+        "verified": true,
+        "matches": 13,
+        "sources": 17
+      },
+      "ms2": {
+        "verified": true,
+        "matches": 15,
+        "sources": 18
+      },
+      "fs2": {
+        "verified": true,
+        "matches": 14,
+        "sources": 17
+      }
+    }
+  },
+  "controlled_errors": {
+    "clean": true,
+    "blocked_wrong_version": true,
+    "three_matching_paths": true,
+    "detected": {
+      "dropped_match": true,
+      "extra_match": true,
+      "altered_pointer": true,
+      "wrong_expected_hash": true,
+      "excluded_source": true,
+      "tampered_copy": true,
+      "tampered_result": true,
+      "missing_file": true,
+      "untracked_file": true,
+      "source_changed": true
+    }
+  },
+  "handover": {
+    "rb1": {
+      "files": 40,
+      "external_checksum": 39,
+      "script_copy": false
+    },
+    "eb1": {
+      "files": 4,
+      "external_checksum": 3,
+      "script_copy": false
+    },
+    "pb1": {
+      "files": 2,
+      "external_checksum": 0,
+      "script_copy": false
+    },
+    "ro1": {
+      "files": 40,
+      "external_checksum": 40,
+      "script_copy": true
+    },
+    "eo1": {
+      "files": 4,
+      "external_checksum": 4,
+      "script_copy": true
+    },
+    "po1": {
+      "files": 2,
+      "external_checksum": 0,
+      "script_copy": false
+    },
+    "rb2": {
+      "files": 40,
+      "external_checksum": 39,
+      "script_copy": false
+    },
+    "eb2": {
+      "files": 4,
+      "external_checksum": 3,
+      "script_copy": false
+    },
+    "pb2": {
+      "files": 2,
+      "external_checksum": 0,
+      "script_copy": false
+    },
+    "ro2": {
+      "files": 40,
+      "external_checksum": 40,
+      "script_copy": true
+    },
+    "eo2": {
+      "files": 4,
+      "external_checksum": 4,
+      "script_copy": true
+    },
+    "po2": {
+      "files": 2,
+      "external_checksum": 0,
+      "script_copy": false
+    },
+    "rs1": {
+      "files": 40,
+      "external_checksum": 40,
+      "script_copy": true
+    },
+    "es1": {
+      "files": 4,
+      "external_checksum": 3,
+      "script_copy": false
+    },
+    "ps1": {
+      "files": 2,
+      "external_checksum": 0,
+      "script_copy": false
+    },
+    "rs2": {
+      "files": 40,
+      "external_checksum": 40,
+      "script_copy": true
+    },
+    "es2": {
+      "files": 4,
+      "external_checksum": 4,
+      "script_copy": true
+    },
+    "ps2": {
+      "files": 2,
+      "external_checksum": 0,
+      "script_copy": false
     }
   }
 }

@@ -1,12 +1,12 @@
-# archive-vault 20.0 参考手册
+# archive-vault 23.1 参考手册
 
-执行工单只需 SKILL.md。本页供维护、复用和审阅时查阅：接口、输出字段字典、目录与命名规范、异常处置表、限制。
+执行工单只需 GUIDE.md。本页供维护、复用和审阅时查阅：接口、输出字段字典、目录与命名规范、异常处置表、限制。
 
 ## 1. 依赖与安装
 
 - Python 3.9 及以上，只用标准库。无需安装，不联网。
-- 文件：`SKILL.md`（入口）、`vault.py`（命令行与公共导入）、`archive_engine.py`（盘点与交付）、`ingest.py`（表驱动归档）、`ledger.py`（重建预期清单和修复）、`cells.py`（多条件取值）、`receipt.py`（出处复核与页面生成）、`review.html`（离线页面模板）、`REFERENCE.md`、`SUBMISSION.md`、`examples/handoff-mini/`（示例工单、解题脚本、示例输出）、`tests/guard_test.py`（回归测试）、`tests/portability.py`（跨编码自查）、`tests/records.py`（索引、日志对照检查）、`tests/provenance.py`（字段证据）、`tests/citations.py`（原始行定位）和 `tests/selection.py`（多条件取值与空答）。
-- 评测环境路径：Skill 在 `/skills/weekly-skill`，输入 `/input`，工作区 `/app/work`，交付 `/app/output`。三个根目录互不嵌套；别处使用时传 `Vault(src, out, work)` 或命令行 `--src --out --work`。
+- 文件：`GUIDE.md`（入口）、`vault.py`（命令行与公共导入）、`archive_engine.py`（盘点与交付）、`ingest.py`（表驱动归档）、`bindings.py`（身份、路径与字段核对）、`publish_batch.py`（暂存与发布）、`ledger.py`（重建预期清单和修复）、`cells.py`（多条件取值）、`receipt.py`（出处复核与页面生成）、`review.html`（离线页面模板）、`REFERENCE.md`、`examples/handoff-mini/`（示例工单、解题脚本、示例输出）、`tests/guard_test.py`（回归测试）、`tests/portability.py`（跨编码自查）、`tests/records.py`（索引、日志对照检查）、`tests/provenance.py`（字段证据）、`tests/citations.py`（原始行定位）和 `tests/selection.py`（多条件取值与空答）。
+- 评测环境路径：Skill 在 `/skills/weekly-skill/full`，输入 `/input`，工作区 `/app/work`，交付 `/app/output`。三个根目录互不嵌套；别处使用时传 `Vault(src, out, work)` 或命令行 `--src --out --work`。
 - 自查：`python3 vault.py demo` 在临时目录生成一组合成材料并走完整流程，打印的是示例输出，不是任何正式案例的结果。
 
 ## 2. 命令行
@@ -14,6 +14,7 @@
 | 命令 | 作用 | 是否打开资料内容 |
 |---|---|---|
 | `vault.py brief [--skip P…] [--only P…] [--control P…]` | 盘点、保留详细记录，只显示工单、范围、异常、依据表结构和文字依据预览，后续 finish 也采用简报 | 是，跳过禁读项 |
+| `vault.py run plan.json [--dry-run]` | 按映射生成、核验并发布一批交接物。配置路径相对工作目录。加 --dry-run 时不发布 | 是，跳过禁读项 |
 | `vault.py api [register,metadata]` | 不带名称时列出全部公开签名。查询多个名称用逗号分隔，打印安装版本的签名和对应说明 | 否 |
 | `vault.py facts [--skip P…] [--only P…] [--control P…] [--page N]` | 预览 case.json 和已授权资料，写占位 result.json，全文另存 `work/vault_facts.md` | 是；禁读路径不打开 |
 | `vault.py seal [输出目录]` | 给没有用 `finish` 的交付补 `_vault/` 下的复核材料；result.json 只读不写。交付已由 `finish` 封存且之后没有变化时不做任何改动；有变化时重新封存，并保留那次运行的复制记录、未恢复项和不确定项 | 重新盘点输入 |
@@ -105,6 +106,52 @@ v.finish(r)
 
 支持 output_contract 中的 result.json 字段对象、index.json 单行模板列表（最少 id、path、sha256、sources），以及 operations.jsonl 的 op、src、dst、sha256，可另带 bytes。索引可带 kind、bytes、rows、years、元数据字段或嵌套 fields、refs。结果可要求 current、aliases、alias_issues、missing、unmatched、skipped、checked、recovery、answers、issues、status。spot_checks 用原路径数组；recover 用含 target 与 sha256 的列表；查询使用下节 where 规则。默认缺件、未解决问题或缺值写 partial。其他契约用逐件 API，按实际工单确认字段类型、权限、状态和版本。
 
+### 配置运行和安全重试
+
+标准表格工单先读 GUIDE.md。最小配置为 `{"layout":"docs/{id}.csv"}`，其余字段默认值见 ledger.defaults。JSON 仅放规则，使用不大于 64 KiB 的 UTF-8 普通文件。header_only 默认为 false，启用后仅把开头连续的空行和 # 注释行作为标签区，正文不参与补缺。number 与 containers 使用布尔值。列名和截止日以工单为准。
+
+除了按文件组织的契约，也接受把文件清单和字段分开给出。required_outputs 或 files 使用文件名到说明的对象，或文件名数组。目录以 / 收尾。result_fields、index_entry_fields、operation_fields 分别使用字段到说明的对象。工单要求额外说明文件、自然语言字段、自定义的状态规则，或输出不允许 _vault/ 时须改用专门适配。
+
+1. 使用分开的输入、工作和输出目录。命令示例为 `python3 -B vault.py run plan.json --src INPUT --work WORK --out OUT --dry-run`。预检完整生成并核验暂存文件，保留权限记录，可能生成工作区诊断文件。核对后去掉 --dry-run 重新运行。正式运行 published 为 true 表示已经发布，status 可以为 partial。检查未解决项、warnings 和 audit.json。
+2. run 在输出盘的 .av-publish/ready 暂存。先检查目标、重名、摘要与复制所需空间，复核生成的文档并重算实物与来源摘要。遇到人工复核项或读错会停止，业务复核未通过时查看工作目录 vault_rejected.json。成功后 _vault/plan.json 存放本次映射，verify 检查其摘要。每次重试都要独立确认工单，校验和无法证明映射正确。
+3. 同一工作目录会保留 vault_scope.json 和 vault_publication.json。若工作记录丢失、发布物被人编辑或出现额外文件，保留已有交付并换新目录检查。首次 brief 生成的占位文件可由相同工单的 run 接管。改用新批次时使用新的空工作和输出目录。
+4. 发布逐个切换顶层目录项。切换失败会尝试恢复旧内容。若恢复也失败或运行突然中断，保留整个输出和工作目录的副本，检查 .av-publish 下的 journal.json、previous、ready 及顶层文件。对照 journal 中的摘要在另一空目录重组上一版或下一版，运行 verify 和必要的业务复核。切勿直接删除暂存目录。只适用于单写者，读取者也应避开切换时间。没有并发隔离、断电原子性或外部签名保证。逐件 Python 接口和 repair=True 没有整批切换保护。
+5. 本地回归命令为 `python3 -B tests/publication.py` 和 `python3 -B tests/ledger_test.py`。两者在临时目录生成合成材料，涵盖权限、重名、外部修改、空批、故障回退和修复。
+
+### 自定义资料库与字段核对
+
+用 `b=v.bind(rows,"SHA256",aliases=pairs,replacements=active)` 结合清册和权限内的内容。rows 是按编号索引的表，摘要参数也可以传入取值函数。传入的关系是二元组列表，必须先按业务规则筛选有效换版记录。冲突保留全部并报告，无默认日期推断。b.paths[编号] 为摘要完全相同的来源列表，b.owners[路径] 为全部登记编号，b.invalid 记录无效摘要，b.absent 记录有效摘要但无实物，b.missing 包含两者。b.unmatched 是未认领实物。手动适配时自行决定哪些文件是材料和依据。执行中会记录这批映射，不会自动复制。
+
+- b.locate(name) 按编号优先、别名其次查原件，latest=True 再追到现行终点，source=True 从实物路径开始。结果含 original、id、alias_path、versions、paths、issue。缺件保留编号和空路径。unknown_source、multiple_owners、unmatched、alias_ambiguous、version_cycle 等须按工单处理。b.current 和 b.aliases 仅包含可解析项，问题见 version_issues 和 alias_issues。
+- 实际调用 v.copy 后，b.check(items,key="id",path="path",sources="sources",checksum="sha256") 核对一条匹配登记对应一条索引、完整来源及写入回执。expected 可指定期望编号集合，非主键列传 None 可跳过。默认发现错误抛出异常，strict=False 返回问题数组，不自动改写。核实修订后请再检查。
+- v.decide({字段:[(整数优先级,值,出处),...]},missing=["待补"]) 使用数字最小的有效优先级。出处包含 path，以及 line、data_row、pointer、key 或 cell 中的一个定位符。明确撤回用 cleared=True。空白与 None 跳过。在同级，数值和字符串有别，冲突不向下补，原样并列相同值保留全部出处。每格返回 value、state、refs、rank。脚本须自己核实出处与输入值一致，工具只验证路径和定位符格式。manifest.json 保存 bindings 和 decisions。
+- v.fields(p,occurrences=True) 保留所有标签和物理行。header_only=True 仅读取开头的 # 标签，冒号或等号后的值仅去外侧空白，保留引号、逗号和花括号。标准表格查询如带 via，依据该编号或别名限定现行件。revision 为 original 时限定原件。查询时仍按 where 和 kind 过滤。沿用自定义语义的工单应编写适配脚本。
+- 验证命令为 `python3 -B tests/quality.py`。来源、换版和检索都以输入的授权规则为准。
+
+### 逐件权限、来源优先级与独立恢复
+
+有逐件授权时先只读任务和行政依据。对于卷宗层或副本层禁止读取的路径，在创建 Vault 前加入 skip。用 only 限定许可文件或根路径，用 control 明确依据文件。空 only 列表不会限制读取。若所有实物都无授权，明确跳过全部实物根。检测到部分逐条授权表述且未显式提供排除列表时，brief 会先提示核对。这个提示无法理解任意自然语言，不会代替授权判断。
+
+- b=v.bind(rows,摘要列,aliases=别名对列表,replacements=生效换版对列表,eligible=路径表)。路径表是编号到允许路径列表的字典。提前按工单优先级排序，候选与完整摘要求交，保持去重后的原次序。未列编号得到空列表。b.rejected 记录未在盘点中或不匹配的候选。eligible 仅用于从已盘点内容中选源，不能替代 skip。换版对的两端可用无歧义的原件别名。
+- `values,refs=b.describe(ident,candidates,missing=["待补"])`。每个编号调用一次，候选格式同 v.decide。返回字段到值、字段到第一条获选出处路径的两个字典。原始决策保存在 manifest.json 的 bindings 中，包括未决原因和同级并列出处。b.values(ident) 再取一次。b.search(where,latest=True,available=True) 返回排序的编号，默认只查现行且有获准实物者，字段类型和值都要相同，冲突和空白不算命中。
+- b.spare(编号) 假定本组所有编号的首份来源同时丢失，可传 lost 覆盖。v.recover(摘要,dst,eligible=可用路径列表,lost=丢失路径集合) 限制选源。默认按列表次序，额外传 key 才重排。无候选不创建恢复文件。
+- b.check 可用 source、latest、metadata、evidence、backup 指定要核对的列。metadata 与 evidence 对应 b.describe 的两份字典。自定义状态不自动裁定。sources 默认比较全部来源，不限顺序，ordered=True 要求顺序一致。明确传 expected=登记表 才逐个核对缺件和仅编目记录。可分别核对索引和恢复表。这些检查比对登记决定、来源与回执，不会再次解读外部业务规则。用 `python3 -B tests/field_quality.py` 复现 12 种记录错误与干净对照。
+
+### 历史截点与交付范围
+
+`v.asof(rows,key,effective,cutoff,recorded=None,known=None,end=None,keep=None,rank=None,label="")` 按键返回获选行的字典。rows 是表路径或行迭代器。key 可为单列、组合列元组或函数。effective、recorded 和 end 传列名或函数。先按 keep 过滤，再按接收时间不晚于 known、生效时间不晚于 cutoff 且失效时间晚于 cutoff 选择。日期与时间戳不可混用，带时区的时间戳按 UTC 比较。同一键默认取生效时间最大者，自定义 rank 完全替代默认排序，冲突须明确优先级。撤回若阻断旧记录，需作为一个事件进入排序。manifest.json 的 snapshots 记录候选数、筛除统计和前 500 个胜出位置，位置按传入数据行从 1 开始，原表的物理行另用 table(lines=True) 取证。
+
+`v.cover(expected,actual,key=None,label="",strict=True)` 把两组预期与观察值按 JSON 内容和次数对照，忽略外层顺序。key 仅作用于实际条目，可为列名、列名元组或函数。默认不符抛出 ValueError。strict=False 时只返回诊断信息，缺失与额外各取最多 10 种示例。预期集合由执行者从原始任务推导，用同一份交付反推预期无法发现漏项。记录写入 manifest.json 的 checks。
+
+`v.pack(name,members,generated=True,expected=names)` 在复制件之外接纳本次 v.write 的文件。若包内外版本有变化，必须重新生成 ZIP 并检查。包内成员与外部文件的对应关系见 manifest.json 的 packages。verify 同时重读归档成员并核对摘要。工具不会决定外发许可。大包需要足够磁盘与内存。复现见 tests/snapshots_test.py，标准清册配置见 BATCH.md。
+
+### 保留原始字段，区分取件途径
+
+- CSV、TSV 的 `v.table(p,strip=False)` 保留解码后字段内的 CRLF、首尾空白和前导零。默认 strip=True 仍去除单元格外侧空白且换行统一为 LF。表头两种模式都会去除外侧空白。要保留文件字节用 copy 或 copy_control。JSONL 以实际换行分隔，Unicode 段落分隔符仍保留在字段中。
+- `v.copy_control(src,dst)` 仅当工单要求原样留存管理表时使用，记录 control 动作，不改变输入分类。不能复制 task.md 或 case.json。按动作统计时筛选 v.ops 中的 op。
+- `v.restore(stored,dst,checksum)` 仅从本次 v.copy 已落库的路径取件，按明确的完整摘要核对，恢复操作保留 from_archive 和原始来源 src。需先按业务规则确认登记号、版本、授权及当次任务要求。按输入副本恢复用 v.recover。
+- `v.pack("send.zip",members,inline={"index.csv":csv_text},expected=all_names)` 可在不生成额外散件的情况下加入仅包内使用的清单。字符串按 UTF-8 编码，字节直接保留。自定义清单需先核对字段与允许范围。verify 同时复核 inline 的摘要及成员字节数。例子及负例见 tests/handoff_test.py。
+
 ### 独立复核及修复
 
 在支持的契约下，finish 校验实物和来源后，通过 ledger.py 另行读取原表、重算有效登记、换版链、清单覆盖和应答。CSV 行解析、版本解析、查询候选枚举与执行侧分开。两侧共享底层文件读取、输入盘点、标签解析、别名解析与声明的业务规则。错误的规则选择可能使两侧同时出错。命令行 verify 针对字节一致性，不能单独证明业务完成。
@@ -112,7 +159,7 @@ v.finish(r)
 * 未显式声明时，仅对可识别的标准表头及字段做提示。完整业务核对需使用 batch 或 declare。未约定的业务字段不做推断。依据不全、输入读取异常、版本环、同优先级冲突或表合计超出 32 MiB 的复核预算时，查看 review、unverified、reason、warnings 或执行错误，按原工单处理。
 * 默认只检查。若规则及权限明确，使用 `v.finish(r,repair=True)`。仅当源文件及写入回执均通过校验、规则已声明、相关字段可确定时，才尝试重建当前运行产生的结果记录、索引和日志。不能补造缺件，不能改原文件。冲突索引、陌生列、未授权字段或被外部修改的清单须人工复核。修复不代替对 status、issues、自由文本和额外业务要求的复查。
 * `_vault/audit.json` 中 reconciliation 为 consistent、review、repaired 或 unverified，检查范围见 fields；没有识别出标准契约时本段可能不存在。findings 为修复前差异，repairs 中的摘要针对规范化 JSON 内容。工作目录 revisions/ 保存本次修复的前后记录。请按数据权限保管工作目录。单文件写入使用原子替换，多文件更新不保证断电时的事务原子性。
-* 用 `python3 -B examples/reconciliation/run.py /tmp/av20-review` 在新目录建立演示，打开 after/output/_vault/REVIEW.html 看六条差异。页面也能按编号查看版本去向。用 `python3 -B tests/ledger_test.py` 验证差错、拒绝覆盖及冲突处置。
+* 用 `python3 -B examples/reconciliation/run.py /tmp/av21-review` 在新目录建立演示，打开 after/output/_vault/REVIEW.html 看六条差异。页面也能按编号查看版本去向。用 `python3 -B tests/ledger_test.py` 验证差错、拒绝覆盖及冲突处置。
 
 ### 交付记录交叉核对
 

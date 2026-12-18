@@ -7,6 +7,7 @@ import csv
 import io
 import json
 import hashlib
+import math
 import re
 from collections import defaultdict, Counter
 from decimal import Decimal,InvalidOperation
@@ -23,6 +24,21 @@ def profile(v):
     spec=v._spec()
     if not isinstance(spec,dict):
         return None
+    if "result.json" not in spec:
+        # Some tickets name the files separately from the field dictionaries.
+        output=spec.get("required_outputs",spec.get("files"))
+        if isinstance(output,list) and all(isinstance(x,str) and x for x in output) and len(output)==len(set(output)):
+            output=dict.fromkeys(output)
+        if not (isinstance(output,dict) and {"result.json","index.json"}<=output.keys()
+                and isinstance(spec.get("result_fields"),dict)
+                and isinstance(spec.get("index_entry_fields"),dict)):
+            return None
+        expanded=dict(output)
+        expanded["result.json"]=spec["result_fields"]
+        expanded["index.json"]=[spec["index_entry_fields"]]
+        if "operations.jsonl" in expanded and isinstance(spec.get("operation_fields"),dict):
+            expanded["operations.jsonl"]=[spec["operation_fields"]]
+        spec=expanded
     idx=spec.get("index.json")
     if not (isinstance(idx,list) and len(idx)==1 and isinstance(idx[0],dict)
             and {"id","sha256","path","sources"}<=idx[0].keys()
@@ -37,7 +53,7 @@ def defaults():
     return dict(key="id",checksum="SHA256",category="类别",layout=None,extent="year",
                 fixes=("id","字段","值","日期","批准","Y"),
                 changes=("旧号","新号","日期","状态","生效"),clear=None,
-                containers=False,meta={},missing=None,aliases=None,number=True)
+                containers=False,meta={},missing=None,aliases=None,number=True,header_only=False)
 
 
 def declare(v,layout,settings):
@@ -50,6 +66,21 @@ def declare(v,layout,settings):
     r.update(copy.deepcopy(settings))
     r["layout"]=layout
     require(isinstance(r["meta"],dict),"meta must map output keys to labels")
+    require(all(isinstance(r[k],bool) for k in ("number","containers","header_only")),
+            "use JSON booleans for number, containers and header_only")
+    require(all(isinstance(r[k],str) and r[k].strip() for k in ("key","checksum","category","extent")),
+            "column names must be non-empty strings")
+    def labels(xs):
+        return isinstance(xs,(list,tuple)) and all(isinstance(x,str) and x.strip() for x in xs)
+    for key,size in (("fixes",6),("changes",5),("aliases",2)):
+        if key=="aliases" and r[key] is None:
+            continue
+        require(labels(r[key]) and len(r[key])==size,f"{key} requires {size} strings")
+    require(all(isinstance(k,str) and k.strip() and vv and labels([vv] if isinstance(vv,str) else vv)
+                for k,vv in r["meta"].items()),"meta requires a label or list of labels per field")
+    require(r["missing"] is None or (isinstance(r["missing"],(list,tuple,set,frozenset))
+            and all(isinstance(x,str) for x in r["missing"])),"missing must be an array of strings")
+    require(r["clear"] is None or isinstance(r["clear"],str),"clear must be a string")
     json.dumps(r,ensure_ascii=False,allow_nan=False)
     v._rules=r
     return r
@@ -58,7 +89,7 @@ def declare(v,layout,settings):
 def decode_rows(v,p):
     """Read from the inventory, independently of the adapter's parsed dicts and table cache."""
     require(isinstance(p,str) and p.lower().endswith((".csv",".tsv")),"只支持 CSV、TSV 规则表")
-    raw=v.text(p).replace("\r\n","\n").replace("\r","\n")
+    raw=v.text(p)
     rows=io.StringIO(raw,newline="")
     start=0
     for line in rows:
@@ -86,7 +117,7 @@ def decode_rows(v,p):
 
 
 def admin(v,p):
-    return [{k:x.strip() for k,x in r.items()} for _,r in decode_rows(v,p)[1]]
+    return [{k:x.replace("\r\n","\n").replace("\r","\n").strip() for k,x in r.items()} for _,r in decode_rows(v,p)[1]]
 
 
 def effective(v,c,r):
@@ -190,6 +221,7 @@ def lookup(query,tables,number):
         d=Decimal(raw)
         require(d.is_finite() and abs(d.adjusted())<309,"数值需要人工确认")
         raw=float(d)
+        require(math.isfinite(raw),"数值超出可表示范围")
     return dict(id=ident,line=line,value=raw)
 
 
@@ -203,7 +235,19 @@ def attributes(v,ident,record,origins,src,settings):
     fields=settings["meta"]
     missing=settings["missing"]
     blanks=PLACEHOLDERS if missing is None else {x.strip().casefold() for x in missing}
-    body=_fields(v.text(src),space=False,occurrences=True)
+    raw=v.text(src)
+    if settings["header_only"]:
+        body={}
+        for n,txt in enumerate(raw.replace("\r\n","\n").replace("\r","\n").split("\n"),1):
+            txt=txt.strip()
+            if not txt:continue
+            if not txt.startswith("#"):break
+            for piece in txt.lstrip("#").strip().split("\t"):
+                parts=re.split("[:：=]",piece,maxsplit=1)
+                if len(parts)==2 and parts[0].strip():
+                    body.setdefault(parts[0].strip(),[]).append((parts[1].strip(),n))
+    else:
+        body=_fields(raw,space=False,occurrences=True)
     values,refs={},{}
     for k,labels in fields.items():
         labels=[labels] if isinstance(labels,str) else labels
@@ -216,7 +260,7 @@ def attributes(v,ident,record,origins,src,settings):
             if cleared:
                 refs[k]=cleared[0]
                 break
-            good=[(x,ref) for x,ref in group if x and x.strip("。.（）()").casefold() not in blanks]
+            good=[(x,ref) for x,ref in group if x and (x.strip("。.（）()") if missing is None else x).casefold() not in blanks]
             if good:
                 if len({x for x,_ in good})>1:
                     refs[k]="conflict"
@@ -246,6 +290,7 @@ def build(v,spec,r):
             restored[op["dst"]]=op
     wanted=spec["index.json"][0]
     ids,owners,missing,tables,manual={},defaultdict(list),[],{},[]
+    planned=set()
     budget=32<<20
     from archive_engine import place
     for ident,row in records.items():
@@ -269,6 +314,9 @@ def build(v,spec,r):
         if not path or not any(x["dst"]==path for x in copies[h]):
             manual.append(f"{ident} 有登记原件，但缺少唯一可核对的归档回执")
         if path:
+            if path in planned:
+                manual.append("多个登记项共用同一目标 "+path)
+            planned.add(path)
             expected["path"]=path
         expected["bytes"]=v.files[matches[0]]["bytes"]
         if r["meta"]:
@@ -289,24 +337,38 @@ def build(v,spec,r):
                 expected["rows"]=len(rows)
                 if r["extent"] in cols:
                     expected["years"]=[int(rows[i][1][r["extent"]]) for i in (0,-1)] if rows else []
-                if current[ident]==ident:
-                    tables[ident]=(kind,cols,rows)
+                tables[ident]=(kind,cols,rows)
         ids[ident]={k:x for k,x in expected.items() if k in wanted}
     results=dict(current=current,missing=missing,unmatched=sorted(p for ps in by_hash.values() for p in ps if p not in owners))
-    if isinstance(c.get("restricted_paths"),list) and all(isinstance(x,str) for x in c["restricted_paths"]):
-        results["skipped"]=list(c["restricted_paths"])
-    if isinstance(c.get("spot_checks"),list):
-        results["checked"]={p:owners[p][0] if len(owners[p])==1 else None for p in c["spot_checks"]}
-    if isinstance(c.get("recover"),list):
+    if isinstance(c.get("restricted_paths",[]),list) and all(isinstance(x,str) for x in c.get("restricted_paths",[])):
+        results["skipped"]=v.exclusions()
+    if isinstance(c.get("spot_checks",[]),list):
+        results["checked"]={p:owners[p][0] if len(owners[p])==1 else None for p in c.get("spot_checks",[])}
+    if isinstance(c.get("recover",[]),list):
         rec=[]
-        for req in c["recover"]:
+        for req in c.get("recover",[]):
             target,h=req["target"],normalize(req["sha256"])
+            require(re.fullmatch("[0-9a-f]{64}",h),"无效恢复摘要 "+target)
+            if target in planned:
+                manual.append("目标重复 "+target)
+            planned.add(target)
             op=restored.get(target)
             paths=by_hash[h]
             if op and op["sha256"]!=h or paths and not op or op and not paths:
                 manual.append(f"{target} 恢复请求与实物回执不符")
             rec.append(dict(target=target,src=op["src"] if op and op["sha256"]==h else None))
         results["recovery"]=rec
+    if r["layout"]:
+        for event in v.ops:
+            if event["dst"] not in planned:
+                manual.append("发现计划之外的写入 "+event["dst"])
+    if "queries" not in c and getattr(v,"_rules",None):
+        results["answers"]={}
+    if r["aliases"]:
+        from archive_engine import resolve
+        left,right=r["aliases"]
+        links=[(x[left],x[right]) for _,x in decode_rows(v,c["aliases"])[1]]
+        results["aliases"],results["alias_issues"]=resolve(links,set(records))
     if isinstance(c.get("queries"),list):
         answers={}
         for q in c["queries"]:
@@ -315,17 +377,24 @@ def build(v,spec,r):
             name=str(q["query"])
             require(name not in answers,"重复的问题编号 "+name)
             kind=q.get("kind")
-            supported=all(ident in tables for ident,x in ids.items() if current[ident]==ident and
-                           (kind is None or records[ident].get(r["category"])==kind))
-            if supported and tables:
-                answers[name]=lookup(q,tables,r["number"])
+            if "via" in q:
+                require(q.get("revision","current") in ("current","original"),"不支持的版本要求")
+                k=q["via"]
+                ident=k if k in records else results.get("aliases",{}).get(k)
+                if ident is not None and q.get("revision","current")=="current":ident=current[ident]
+                candidates=[ident] if ident in ids else []
+            else:
+                require("revision" not in q,"revision 必须指定 via")
+                candidates=[k for k in ids if current[k]==k]
+            chosen=[k for k in candidates if kind is None or records[k].get(r["category"])==kind]
+            if all(k in tables for k in chosen):
+                answers[name]=lookup(q,{k:tables[k] for k in chosen},r["number"])
         if answers and len(answers)==len(c["queries"]):
             results["answers"]=answers
-    if r["aliases"]:
-        from archive_engine import resolve
-        left,right=r["aliases"]
-        links=[(x[left],x[right]) for _,x in decode_rows(v,c["aliases"])[1]]
-        results["aliases"],results["alias_issues"]=resolve(links,set(records))
+        elif c["queries"] and "answers" in spec["result.json"]:
+            manual.append("部分查询不支持独立取值核验，保留原记录")
+        elif not c["queries"]:
+            results["answers"]={}
     return ids,results,manual,records,origins
 
 
@@ -335,7 +404,7 @@ def read_artifact(v,name):
     p=v.out/name
     require(p.stat().st_size<=8<<20,"交付清单超过 8 MiB")
     body=p.read_text(encoding="utf-8-sig")
-    return [json.loads(s) for s in body.splitlines() if s.strip()] if name.endswith(".jsonl") else json.loads(body)
+    return [json.loads(s) for s in body.split("\n") if s.strip()] if name.endswith(".jsonl") else json.loads(body)
 
 
 def compare(v,result,spec,expected,document):
@@ -365,8 +434,8 @@ def compare(v,result,spec,expected,document):
             else:
                 for f,target in row.items():
                     old=groups[k][0].get(f)
-                    if f=="sources" and isinstance(old,list):
-                        old=sorted(old)
+                    if f=="sources" and isinstance(old,list) and not getattr(v,"_rules",None):
+                        old=sorted(old,key=str)
                     if f not in groups[k][0] or not exact(old,target):
                         add(key+"."+f,"索引字段不符",old,target)
         for k in groups.keys()-rows.keys():
@@ -439,6 +508,16 @@ def repair_records(v,result,spec,expected,documents):
         seen[key]=item
     full=[]
     for ident,row in rows.items():
+        for k,val in row.items():
+            original=seen.get(ident,{}).get(k)
+            if isinstance(original,dict):
+                require(isinstance(val,dict) and not original.keys()-val.keys(),
+                        "含未识别的索引子字段 "+ident+"."+k)
+                require(all(not isinstance(x,(list,dict)) for x in original.values()),
+                        "嵌套来源须人工核对 "+ident+"."+k)
+            if isinstance(original,list):
+                require(isinstance(val,list) and not any(isinstance(x,(dict,list)) for x in original),
+                        "复合索引记录需要人工核对 "+ident+"."+k)
         merged={**seen.get(ident,{}),**row}
         require(set(merged)==shape,"重建所需字段没有充分依据 "+ident)
         full.append({k:merged[k] for k in spec["index.json"][0]})
@@ -448,18 +527,35 @@ def repair_records(v,result,spec,expected,documents):
         if field not in spec["result.json"]:
             continue
         stale=result.get(field)
+        if exact(stale,value) and field in result:
+            continue
+        if field=="current":
+            require(v.case.get("versions") or not stale or (isinstance(stale,dict)
+                    and all(k==x for k,x in stale.items())),"没有可复读的换版表，原版关系保留")
+        if field=="recovery" and stale is not None:
+            require(isinstance(stale,list) and all(isinstance(x,dict) and not set(x)-{"target","src"}
+                and all(v is None or isinstance(v,str) for v in x.values()) for x in stale),
+                "恢复记录包含额外信息，保留原值")
+        elif isinstance(stale,list):
+            require(isinstance(value,list) and all(isinstance(x,str) for x in stale),"非标准列表需要人工核对 "+field)
+        if isinstance(stale,dict):
+            require(isinstance(value,dict),"字段类型需要人工核对 "+field)
         if isinstance(value,dict) and isinstance(stale,dict):
             require(not stale.keys()-value.keys(),"含未识别的额外记录 "+field)
             if field=="answers":
-                require(all(isinstance(a,dict) and not set(a)-{"id","line","value"} for a in stale.values()),
+                require(all(isinstance(a,dict) and not set(a)-{"id","line","value"} and
+                        not any(isinstance(z,(dict,list)) for z in a.values()) for a in stale.values()),
                         "自定义答案字段需要人工核查")
+            else:
+                require(all(not isinstance(x,(dict,list)) for x in stale.values()),"自定义子记录需要人工核对 "+field)
         after["result.json"][field]=value
     log=log_rows(v,spec)
     if log is not None:
         require(isinstance(documents.get("operations.jsonl"),list) and
                 all(isinstance(x,dict) and x.get("op") in ("copy","restore") and set(x)<=set(spec["operations.jsonl"][0])
                     for x in documents["operations.jsonl"]),"外部日志动作或字段需要人工复核")
-        after["operations.jsonl"]=log
+        if Counter(map(checksum,documents["operations.jsonl"]))!=Counter(map(checksum,log)):
+            after["operations.jsonl"]=log
     changes=[]
     for name,value in after.items():
         if exact(before[name],value):
@@ -500,6 +596,19 @@ def inspect(v,result,repair=False):
         expected=build(v,spec,r)
         documents={f:read_artifact(v,f) for f in ("index.json","operations.jsonl")}
         findings=compare(v,result,spec,expected,documents)
+        evaluated=sorted(set(expected[1])&set(spec["result.json"]))
+        unsupported=sorted(set(spec["result.json"])-set(evaluated)-{"case_id","status","issues"})
+        if unsupported:
+            findings.append(dict(path="result.json",code="自定义字段须人工核对",before=unsupported,after=None))
+        if result.get("status") in ("complete","completed","done") and (
+                result.get("issues") or expected[1]["missing"] or expected[1].get("alias_issues") or
+                any(x["src"] is None for x in expected[1].get("recovery",[])) or
+                any(x["value"] is None for x in expected[1].get("answers",{}).values()) or
+                any(val is None for row in expected[0].values() for val in row.values()) or
+                any(val is None for row in expected[0].values() for val in row.get("fields",{}).values())):
+            findings.append(dict(path="result.json.status",code="存在未完成项，请核对状态",before=result["status"],after=None))
+        if unsupported or any(x["path"]=="result.json.status" for x in findings):
+            return dict(status="review",fields=evaluated,findings=findings,repairs=[],reason="存在须人工判断的内容")
         changes=[]
         if repair and findings:
             try:

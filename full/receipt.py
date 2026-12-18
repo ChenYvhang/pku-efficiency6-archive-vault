@@ -90,6 +90,16 @@ def _direct_checks(vault, queries, answers, index, receipts, current, cache):
             proof["reason"]="缺测标记不是数组"
             continue
         proof["criteria"]=selectors
+        route=getattr(vault,"_query_routes",{}).get(key)
+        if "via" in q and route is None:
+            proof["reason"]="尚未核对别名及指定版本"
+            continue
+        if route:
+            proof["route"]=route
+            if route["issue"]:
+                proof.update(status="no_claim",reason=route["issue"])
+                if any(a[k] is not None for k in ("id","line","value")):issue("版本或实物不可用")
+                continue
         sample=[]
         found=excluded_count=scanned=0
         valid=True
@@ -110,7 +120,9 @@ def _direct_checks(vault, queries, answers, index, receipts, current, cache):
                 valid=False
                 continue
             doc_ids.add(str(ident))
-            if isinstance(current,dict) and str(ident) in current and str(current[str(ident)])!=str(ident):
+            if route and ident!=route["id"]:
+                continue
+            if not route and isinstance(current,dict) and str(ident) in current and str(current[str(ident)])!=str(ident):
                 continue
             dest=item.get("library_path",item.get("path"))
             op=receipts.get(dest) if isinstance(dest,str) else None

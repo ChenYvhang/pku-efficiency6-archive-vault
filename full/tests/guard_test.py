@@ -134,7 +134,8 @@ def exercise(tmp):
     ok("facts never opens off-limits paths", "secret-123" not in report and "secret-456" not in report
        and "未打开 docs/private" in report and "未打开 docs/locked.zip" in report
        and "notes.txt" not in (tmp / "f-work/vault_facts.md").read_text(encoding="utf8")
-       and sorted(q.name for q in (tmp / "f-work").iterdir() if q.is_file()) == ["vault_facts.md"])
+       and sorted(q.name for q in (tmp / "f-work").iterdir() if q.is_file()) == ["vault_facts.md","vault_publication.json"]
+       and set(read(tmp/"f-work/vault_publication.json")["files"]) == {"result.json","_vault/","_vault/audit.json"})
     ok("facts leaves an honest placeholder", read(tmp / "f-out/result.json")["status"] == "partial")
     ok("facts decodes member names and text", "回传.zip!/回传/读数 表.csv" in report and "编制：姚澄" in report and "含王水二字" in report)
     ok("facts shows what the parsers return", 'v.fields(路径) -> {"标题": "巡测方法", "编号": "M1", "停留": "30 秒"}' in report

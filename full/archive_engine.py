@@ -1,4 +1,4 @@
-"""archive-vault 20.0 — research file handoff: one-shot facts, content-hash matching, verified copies,
+"""archive-vault 23.1 — research file handoff: one-shot facts, content-hash matching, verified copies,
 archive members, text in any common encoding, PDF and Office text and properties, alias chains, audit trail. Python 3.9+, standard library only.
 
 CLI (run from anywhere):
@@ -29,13 +29,15 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
-VERSION = "20.0"
+VERSION = "23.1"
 CLI = Path(__file__).with_name("vault.py")
 SEP = "!/"                       # <archive path>!/<member path>
 HEX64 = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
 HEXP = re.compile(r"(?<![0-9a-zA-Z])[0-9a-fA-F]{8,63}(?![0-9a-zA-Z])")
 RESTRICT_KEY = re.compile(r"restrict|forbid|deny|denied|no[_-]?(access|read)|private|off[_-]?limits|exclud|禁|无权|不可读", re.I)
 RESTRICT_WORD = re.compile(r"禁读|不得(打开|读取)|无权(读取|访问)|未获授权|restricted|forbidden|do not (read|open)|no permission", re.I)
+CONDITIONAL_ACCESS = re.compile(r"仅编目|只准编目|不可读|不打开任何原件|只允许打开|不得查阅|仅限登记|封存副本|"
+                                r"catalog(?:ue)?[ -]only|may only open|denied access|must not (?:be )?(?:read|open)",re.I)
 ROOT_KEY = re.compile(r"root|根目录", re.I)
 ADMIN_KEY = re.compile(r"^(?:admin(?:istrative)?|control|register|registry|amendment|alias(?:es)?|notice|"
                        r"policy|instruction|directive|correction|version|revision|mapping|catalog|"
@@ -608,7 +610,9 @@ def table(path, strict=True, sheet=None, *, strip=True, lines=False):
             data.append({c: (r[i] if i < len(r) else "") for i, c in enumerate(cols)})
         return data
     need(sheet is None, "sheet= is only for .xlsx files")
-    body = text(path).replace("\r\n", "\n").replace("\r", "\n")
+    body = text(path)
+    if strip:
+        body = body.replace("\r\n", "\n").replace("\r", "\n")
     stream = io.StringIO(body, newline="")
     for offset, first in enumerate(stream):
         if first.strip() and not first.lstrip().startswith("#"):
@@ -692,6 +696,19 @@ def fields(path, lines=False, space=True):
     lines=True gives {label: (value, line_no)} so every metadata value keeps its origin.
     Missing labels are simply absent: never guess them."""
     return _fields(text(path), lines, space)
+
+
+def header_tags(body):
+    """Literal # labels. Preserve final commas, enclosing quotes and braces on scientific titles."""
+    entries={}
+    for n,raw in enumerate(io.StringIO(body,newline=None),1):
+        line=raw.strip()
+        if not line:continue
+        if not line.startswith("#"):break
+        for part in line.lstrip("#").strip().split("\t"):
+            hit=re.fullmatch(r"\s*([^:：=]+?)\s*[:：=]\s*(.*)",part)
+            if hit and hit[1].strip():entries.setdefault(hit[1].strip(),[]).append((hit[2].strip(),n))
+    return entries
 
 
 def _fields(body, lines=False, space=True, *, occurrences=False):
@@ -971,6 +988,22 @@ def scope(src, case, excluded=()):
     return dict(skip=skip, control=control, roots=roots, written=written)
 
 
+def _conditional(src,case):
+    """Require review before traversal for records with non-uniform read grants."""
+    for name in ("task.md","case.json"):
+        p=Path(src)/name
+        need(not p.is_symlink(),"linked instructions")
+        if p.is_file() and CONDITIONAL_ACCESS.search(decode(p.read_bytes())[0] or ""):
+            return True
+    def row_rules(x):
+        if isinstance(x,list):return any(row_rules(row) for row in x)
+        if not isinstance(x,dict):return False
+        if any(k in x for k in ("grant","permission","read_allowed","can_read")) and any(
+              k in x for k in ("id","path","ref","file")):return True
+        return any(row_rules(obj) for k,obj in x.items() if k not in ("output_contract","output_schema"))
+    return row_rules(case)
+
+
 def _scope_id(src):
     result = {"source": str(Path(src).resolve())}
     for k in ("task.md", "case.json"):
@@ -1028,6 +1061,8 @@ class Vault:
         self.case = self.case if isinstance(self.case, dict) else {}
         self._casehash = sha(self.casefile) if self.case else None
         saved = _saved_scope(self.src, self.work)
+        if skip is None and saved.get("skip") is None:
+            need(not _conditional(self.src,self.case),"review per-record read permissions first; pass skip=[...] explicitly")
         self._brief = bool(saved.get("brief"))
         auto = scope(self.src, self.case, list(skip or []) + (saved.get("skip") or []))
         if only is None:
@@ -1227,8 +1262,29 @@ class Vault:
             return self._doc(name)["text"] or None
         return decode(raw)[0]
 
-    def fields(self, name, lines=False, space=True):
-        return fields(self.source(name), lines, space)
+    def fields(self, name, lines=False, space=True, *, occurrences=False, header_only=False):
+        """occurrences=True returns {label: [(value, physical_line), ...]}; header_only reads the leading # block literally."""
+        body=self.text(name)
+        if header_only:
+            all_tags=header_tags(body)
+            if occurrences:return all_tags
+            return {k:(xs[0] if lines else xs[0][0]) for k,xs in all_tags.items()}
+        return _fields(body,lines,space,occurrences=occurrences)
+
+    def asof(self, rows, key, effective, cutoff, *, recorded=None, known=None, end=None,
+             keep=None, rank=None, label=""):
+        """按键返回 {键:胜出行}。rows 是行列表或表路径，key 可为列名、列名元组或函数。按 effective<=cutoff 筛，end 为不含的失效日。
+        recorded<=known 另查当时是否已收到。每个截点与对应列使用同精度 ISO 日期或时间戳。keep(row) 预筛。
+        默认生效日最大者胜。rank 函数会完全替代排序，等优先级冲突报错。撤回若覆盖前项应先参选再判定。
+        例 v.asof(rows,('id','field'),'start',t,recorded='issued',known=k,rank=lambda r:(r['start'],int(r['seq'])))"""
+        from snapshots import select
+        return select(self,rows,key,effective,cutoff,recorded,known,end,keep,rank,label)
+
+    def cover(self, expected, actual, key=None, *, label="", strict=True):
+        """逐项比对预期值与实际值，保留重复次数。key 仅作用于实际行，可为列名、列名元组或函数。
+        例 v.cover(原始编号列表,索引行,'id')。不指定 key 可比较两组完整 JSON 记录。默认不符报错，strict=False 返回 ok、missing、extra。"""
+        from snapshots import compare
+        return compare(self,expected,actual,key,label,strict)
 
     def register(self, path, key, *, patches=None, keep=None, order=None, clear=None):
         """Read a keyed table. patches=(path, id column, field column, value column).
@@ -1269,7 +1325,24 @@ class Vault:
                                   value_column=value_col, cleared=removed, previous=r.origins[col])
         return rows
 
-    def metadata(self, mapping, *sources, missing=None):
+    def bind(self, records, checksum, *, aliases=(), replacements=(), containers=False,eligible=None):
+        """登记行字典和摘要列名，另传别名对、有效换版对。返回 b。b.paths[编号] 为全部匹配路径，b.owners[路径] 为编号列表。
+        b.missing、invalid、unmatched、aliases、alias_issues、current、version_issues。b.locate(名,latest=True) 返回
+        original、id、alias_path、versions、paths、issue。路径反查设 source=True。b.check(索引行列表,key='id',path='path',
+        sources='sources',checksum='sha256',expected=None,strict=True) 验证已复制的索引。列名可改或用 None 跳过非主键列。
+        eligible={编号:[允许的路径，按优先顺序]} 限制候选，未列的编号无候选。b.spare(编号) 给全部首选丢失后可用的第一条路径。
+        b.describe(编号,候选字典,missing=()) 的输入同 decide，返回 (值字典,来源路径字典)，b.values(编号) 复用。
+        b.search(条件字典,latest=True,available=True) 查现行且有实物的编号。b.check 可另给 source、latest、metadata、evidence、backup 的列名。"""
+        from bindings import Binding
+        return Binding(self,records,checksum,aliases,replacements,containers,eligible)
+
+    def decide(self, candidates, *, missing=()):
+        """传 {字段:[(整数优先级,值,出处字典),...]}。出处含 path 及 line/data_row/key/cell/pointer 之一，明确撤回加 cleared=True。
+        数字小优先，空白跳过，同级冲突留空。返回 {字段:{value,state,refs,rank}}，state 为 selected/cleared/missing/conflict。"""
+        from bindings import decide
+        return decide(self,candidates,missing)
+
+    def metadata(self, mapping, *sources, missing=None, header_only=False):
         """Map labels in priority-ordered sources to (values, origins). Source = path of labelled text
         or (table_path, id_column, id_value) or a Record from register(). Empty / placeholder
         cells fall through; conflicting values within one source require review. See manifest.field_evidence."""
@@ -1298,7 +1371,7 @@ class Vault:
             else:
                 p = self._in(item)
                 refs.append(dict(path=p))
-                layers.append(_fields(self.text(p), space=False, occurrences=True))
+                layers.append(self.fields(p,space=False,occurrences=True,header_only=header_only))
         values, origins, evidence = {}, {}, {}
         for key, labels in mapping.items():
             labels = [labels] if isinstance(labels, str) else labels
@@ -1312,7 +1385,7 @@ class Vault:
                         origin = dict(source.origins[label]) if isinstance(source, Record) else dict(src, label=label)
                         if not origin.get("cleared"):
                             x = x.strip()
-                            if not x or x.strip("。.（）()").casefold() in blanks:
+                            if not x or (x.strip("。.（）()") if missing is None else x).casefold() in blanks:
                                 continue
                         if "data_row" not in src:
                             origin["line"] = n
@@ -1471,6 +1544,9 @@ class Vault:
         extra = []
         if isinstance(spec, dict) and "result.json" not in spec:
             inner = [v for v in spec.values() if isinstance(v, dict) and "result.json" in v]
+            output=spec.get("required_outputs",spec.get("files"))
+            if isinstance(output,list) and all(isinstance(x,str) and x for x in output) and "result.json" in output:
+                inner.append(dict.fromkeys(output))
             if len(inner) == 1:
                 spec = inner[0]
         if isinstance(spec, dict) and "result.json" in spec:
@@ -1586,8 +1662,28 @@ class Vault:
         one dest is an error (nothing is overwritten). Returns {op, src, dst, sha256, bytes}; also kept in v.ops."""
         source = _scope(source)
         need(source in self.files, f"not a material path in the inventory: {source}")
+        return self._transfer(source,dest,op,self.source(source),self.files[source])
+
+    def copy_control(self,source,dest):
+        """工单明确要求原样归档管理表时使用。表仍在 v.controls，不参与实物匹配。"""
+        source=_scope(source)
+        need(source in self.controls and source not in ("task.md","case.json"),"expected an inventoried control")
+        return self._transfer(source,dest,"control",_path(self.src,source),self.controls[source])
+
+    def restore(self,stored,dest,checksum):
+        """从本次已归档实物恢复，校验工单完整 SHA-256。操作中 src 记原件，from_archive 记实际读取的输出路径。"""
+        stored=self._target(stored)[0]
+        h=digest(checksum)
+        need(re.fullmatch("[0-9a-f]{64}",h) and self._made.get(stored)==h,"archive or requested hash not confirmed")
+        op=next((r for r in self.ops if r["dst"]==stored and r["op"]=="copy"),None)
+        need(op and op["src"] in self.files and self.files[op["src"]]["sha256"]==h,"no matching archive receipt")
+        need(self._target(dest)[1] not in self._used,"reused recovery target")
+        path=_path(self.out,stored)
+        need(path.is_file() and path.stat().st_nlink==1,"missing or linked object")
+        return self._transfer(op["src"],dest,"restore",path,self.files[op["src"]],stored)
+
+    def _transfer(self,source,dest,op,src,rec,stored=None):
         dest, k = self._target(dest)
-        rec = self.files[source]
         h = rec["sha256"]
         need(all(k != _key(a) for a in self.artifacts), "already a generated deliverable: " + dest)
         if k in self._used:
@@ -1596,11 +1692,11 @@ class Vault:
             return dict(op=op, src=source, dst=dest, sha256=h, bytes=rec["bytes"])
         for other in self._used:
             need(not other.startswith(k + "/") and not k.startswith(other + "/"), f"a target is also used as a folder: {dest}")
-        src = self.source(source)
         need(sha(src) == h, "source changed: " + source)
         wrote = self._place(src, dest, h)
         self._used[k] = self._made[dest] = h
         row = dict(op=op, src=source, dst=dest, sha256=h, bytes=rec["bytes"])
+        if stored is not None:row["from_archive"]=stored
         self.ops.append(row)
         if op == "restore":
             self.recovered.append(dict(row))
@@ -1608,7 +1704,7 @@ class Vault:
             log.write(json.dumps(dict(row, write=wrote), ensure_ascii=False) + "\n")
         return dict(row)
 
-    def recover(self, checksum, dest, *, key=None, containers=True):
+    def recover(self, checksum, dest, *, key=None, containers=True,eligible=None,lost=()):
         """Find an input with this full SHA-256 and copy it to dest. Returns the copy row, or None when no
         permitted input has that digest: the miss is recorded and nothing is substituted. key=str takes
         the lexically first path. containers=False excludes the outer files of expanded archives."""
@@ -1617,6 +1713,14 @@ class Vault:
         found = self.find(h)
         if not containers:
             found = [p for p in found if p not in self.archives]
+        need(not isinstance(lost,(str,bytes)),"lost must be a collection of paths")
+        blocked={_scope(p) for p in lost}
+        found=[p for p in found if p not in blocked]
+        if eligible is not None:
+            need(isinstance(eligible,(list,tuple)) and all(isinstance(p,str) and p for p in eligible),
+                 "eligible must be ordered authorized paths")
+            exact=set(found)
+            found=[p for p in map(_scope,eligible) if p in exact]
         if not found:
             self.unrecovered.append(dict(sha256=h, target=self._target(dest)[0], status="not_found",
                                          reason="no eligible input file or archive member has this digest"))
@@ -1663,22 +1767,42 @@ class Vault:
             raw, load = buf.getvalue().encode(), table
         elif ext == ".jsonl":
             raw = "".join(json.dumps(r, ensure_ascii=False, allow_nan=False, default=_plain) + "\n" for r in obj).encode()
-            load = lambda f: [json.loads(s) for s in f.read_text(encoding="utf8").splitlines()]
+            load = lambda f: [json.loads(s) for s in f.read_text(encoding="utf8").split("\n") if s.strip()]
         else:
             raw, load = _json(obj).encode(), read
         self._artifact(name, raw)
         return load(p)
 
-    def pack(self, name, members):
-        """ZIP archive of copied objects. members: {name inside the archive: output path made by copy()}.
-        Member names are stored as UTF-8; every member is read back and compared."""
+    def pack(self, name, members, *, generated=False, expected=None, inline=None):
+        """ZIP 成员映射 {包内名: v.copy 已生成的输出路径}。generated=True 也接纳 v.write 文件。
+        inline={包内名:bytes或字符串} 可加入仅包内可见的清单。expected 可传应有成员名列表。逐项回读，返回 ZIP 的 SHA-256。"""
         name, k = self._target(name)
-        need(members and all(d in self._made for d in members.values()), "pack only takes paths made by copy()")
-        need(len({_key(_rel(m)) for m in members}) == len(members), "portable ZIP name collision")
+        if inline is None:inline={}
+        need(isinstance(members,dict) and isinstance(inline,dict) and (members or inline),"non-empty member mapping required")
+        need(not (members.keys() & inline.keys()) and all(isinstance(x,(str,bytes)) for x in inline.values()),
+             "inline members must have unique names and text/byte contents")
+        inline={p:(x.encode("utf8") if isinstance(x,str) else x) for p,x in inline.items()}
+        entries=list(members)+list(inline)
+        permitted=dict(self._made)
+        if generated:
+            permitted.update(self.artifacts)
+        need(all(d in permitted and d!=name for d in members.values()), "pack requires copied objects; set generated=True for v.write files")
+        if expected is not None:
+            self.cover(expected,entries,label="ZIP "+name)
+        need(len({_key(_rel(m)) for m in entries}) == len(entries), "portable ZIP name collision")
+        names={_key(m) for m in entries}
+        for member in names:
+            pieces=member.split("/")
+            need(not any("/".join(pieces[:i]) in names for i in range(1,len(pieces))),"file is also a ZIP directory")
         fd, tmp = tempfile.mkstemp(dir=self.work)
         os.close(fd)
         try:
             with zipfile.ZipFile(tmp, "w") as z:
+                for m,data in sorted(inline.items()):
+                    info=zipfile.ZipInfo(m,(1980,1,1,0,0,0))
+                    info.compress_type=zipfile.ZIP_DEFLATED
+                    info.external_attr=0o100644 << 16
+                    z.writestr(info,data)
                 for m, d in sorted(members.items()):
                     info = zipfile.ZipInfo(m, (1980, 1, 1, 0, 0, 0))
                     info.compress_type = zipfile.ZIP_DEFLATED
@@ -1686,13 +1810,17 @@ class Vault:
                     with _path(self.out, d).open("rb") as f, z.open(info, "w", force_zip64=True) as g:
                         shutil.copyfileobj(f, g, 1 << 20)
             with zipfile.ZipFile(tmp) as z:
+                for m,data in inline.items():need(z.read(m)==data,"inline readback differs: "+m)
                 for m, d in members.items():
                     with z.open(m) as f:
-                        need(_hash(f) == self._made[d], "ZIP readback differs: " + m)
+                        need(_hash(f) == permitted[d], "ZIP readback differs: " + m)
             raw = Path(tmp).read_bytes()
         finally:
             Path(tmp).unlink(missing_ok=True)
         self._artifact(name, raw)
+        self.__dict__.setdefault("_packages",{})[name]={m:dict(path=d,sha256=permitted[d]) for m,d in members.items()}
+        self._packages[name].update({m:dict(inline=True,bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                                     for m,data in inline.items()})
         return self.artifacts[name]
 
     # ----- closing -----
@@ -1768,10 +1896,20 @@ class Vault:
                         outputs=outputs, operations=self.ops,
                         not_opened=self.skipped, read_errors=self.errors, not_recovered=self.unrecovered,
                         notes=list(self.notes), field_evidence=self.evidence,citations=getattr(self,"_citations",[]))
+        if hasattr(self,"_bindings"):
+            manifest["bindings"]=self._bindings
+        if hasattr(self,"_decisions"):
+            manifest["decisions"]=self._decisions
+        for attr in ("snapshots","checks","packages"):
+            if hasattr(self,"_"+attr):manifest[attr]=getattr(self,"_"+attr)
         main = self.out / "result.json"
         manifest["result_sha256"] = (hashlib.sha256(_json(result).encode()).hexdigest()
                                      if closed_by == "finish" else
                                      sha(main) if not main.is_symlink() and main.is_file() else None)
+        if hasattr(self,"_recipe"):
+            plan=_path(self.out,"_vault/plan.json")
+            save(plan,self._recipe)
+            manifest["plan_sha256"]=sha(plan)
         save(self.out / "_vault/manifest.json", manifest)
         stale = self.out / "_vault/operations.jsonl"          # written by 9.0; the same rows are manifest["operations"]
         if stale.is_file():
@@ -1979,7 +2117,7 @@ class Vault:
                     problems.append(f"{fn} 超过 8 MB，未做逐条交叉核对")
                     continue
                 text_ = p.read_text(encoding="utf-8-sig")
-                rows = [json.loads(line) for line in text_.splitlines() if line.strip()] if log else json.loads(text_)
+                rows = [json.loads(line) for line in text_.split("\n") if line.strip()] if log else json.loads(text_)
                 check(rows,fn,schema,log)
                 if not log:
                     self._citations, doubts = query_evidence(self,rows,result)
@@ -1989,6 +2127,14 @@ class Vault:
         if isinstance(result.get("catalog"),list):
             check(result["catalog"],"result.json.catalog")
         return problems[:30]
+
+    def exclusions(self):
+        """Preserve original restriction spelling and include additional manually excluded paths."""
+        given=self.case.get("restricted_paths",[])
+        if not isinstance(given,list) or not all(isinstance(p,str) for p in given):
+            return [x["declared"] for x in self.skipped]
+        seen={_scope(x) for x in given}
+        return list(given)+[x for x in self.skip if x not in seen]
 
     def batch(self, layout, **settings):
         """Populate a standard receipt-based index, log and draft. Review the returned dict and finish it."""
@@ -2007,6 +2153,11 @@ class Vault:
         is saved as partial and raised as ValueError with every problem listed. Doubts about contract fields or
         the status word are printed as reminders and recorded in _vault/audit.json; they change nothing."""
         bad = []
+        for bundle,links in getattr(self,"_packages",{}).items():
+            for member,ref in links.items():
+                if ref.get("inline"):continue
+                if self.artifacts.get(ref["path"],self._made.get(ref["path"]))!=ref["sha256"]:
+                    bad.append(f"{bundle} member is stale: {member}")
         for p, r in {**self.files, **self.controls}.items():
             if p not in self._members and sha(_path(self.src, p)) != r["sha256"]:
                 bad.append("input changed during the run: " + p)
@@ -2225,6 +2376,10 @@ def verify(out="/app/output", src=None):
     bad = []
     main = out / "result.json"
     expected = manifest.get("result_sha256")
+    if "plan_sha256" in manifest:
+        plan=out/"_vault/plan.json"
+        if plan.is_symlink() or not plan.is_file() or sha(plan)!=manifest["plan_sha256"]:
+            bad.append(dict(path="_vault/plan.json",problem="recipe missing or content differs"))
     if "result_sha256" not in manifest:
         legacy = out / "_vault/manifest-sha256.txt"
         if legacy.is_file() and not legacy.is_symlink():
@@ -2251,6 +2406,21 @@ def verify(out="/app/output", src=None):
         if p.is_file() and rel != "result.json" and not rel.startswith("_vault/") and rel not in listed:
             bad.append(dict(path=rel, problem="not in manifest (added after the run)"))
     stored = {r["path"]: r["sha256"] for r in manifest["outputs"]}
+    for bundle,items in manifest.get("packages",{}).items():
+        try:
+            if bundle not in stored:raise ValueError("bundle not recorded")
+            with zipfile.ZipFile(_path(out,bundle)) as z:
+                if sorted(z.namelist())!=sorted(items):raise ValueError("ZIP membership differs")
+                for name,ref in items.items():
+                    if not ref.get("inline") and stored.get(ref["path"])!=ref["sha256"]:
+                        raise ValueError("published member differs: "+name)
+                    expected_size=ref["bytes"] if ref.get("inline") else _path(out,ref["path"]).stat().st_size
+                    if z.getinfo(name).file_size!=expected_size:
+                        raise ValueError("ZIP entry size differs: "+name)
+                    with z.open(name) as f:
+                        if _hash(f)!=ref["sha256"]:raise ValueError("ZIP entry digest differs: "+name)
+        except (OSError,ValueError,RuntimeError,KeyError,zipfile.BadZipFile) as err:
+            bad.append(dict(path=bundle,problem=str(err)))
     for row in manifest["inputs"]:
         for t in row.get("stored_as", []):
             if stored.get(t) != row["sha256"]:
@@ -2386,7 +2556,11 @@ def _overview(v, info, tables, refs, case_text):
             shapes.add(cols[0][1])
             lines.append("示例 "+_limit_text(paths[0],150)+" "+_limit_text(cols[0][1],190)+
                          f" · 第{cols[1][0]}行 "+_limit_text(cols[1][1],190))
-    lines.append("表格已识别，直接编写处理脚本。查签名用 vault.py api 方法名。lookup 通过 v.last_lookup['explanation'] 给出原因及行号。")
+    from ledger import profile
+    if profile(v):
+        lines.append("已识别索引结构。核对工单规则与上方列名，符合 SKILL.md 时写 plan.json，运行 vault.py run plan.json。")
+    else:
+        lines.append("请按工单写处理脚本。签名用 vault.py api 方法名。查询依据见 v.last_lookup['explanation']。")
     return _limit_text("\n".join(lines), 11500, "\n【其余须读工作目录 vault_facts.md】")
 
 
@@ -2414,6 +2588,8 @@ def facts(src="/input", out="/app/output", work="/app/work", *, only=None, skip=
         case = read(src / "case.json")
     except (ValueError, OSError):
         case = {}
+    if skip is None and _conditional(src,case):
+        return "工单包含逐项读取权限。尚未盘点。先核对授权及别名并列出全部禁止读取的路径，调用 brief --skip 路径… 或 Vault(skip=路径列表)。"
     auto = scope(src, case if isinstance(case, dict) else {}, list(skip or []) + (saved.get("skip") or []))
     if skip is None and not auto["skip"] and RESTRICT_WORD.search(raw_text):
         parts.append("!! 工单提到了禁读或无权限的路径，但 case.json 里没有能自动识别的字段。为避免误读，尚未打开任何资料。\n"
@@ -2427,11 +2603,13 @@ def facts(src="/input", out="/app/output", work="/app/work", *, only=None, skip=
              only=only if only is not None else saved.get("only"),
              control=control if control is not None else saved.get("control")))
     target = Path(out) / "result.json"
-    if v.case and not target.exists():
+    if v.case and not target.exists() and not any(v.out.iterdir()):
         save(target, {"case_id": v.case.get("case_id"), **{k: None for k in v.contract()[0] if k != "case_id"},
                       **({"status": v._partial_word()} if "status" in v.contract()[0] or not v.contract()[0] else {})})
         save(Path(out) / "_vault/audit.json", dict(tool=f"archive-vault {VERSION}", complete=False,
                                                    problems=["only the facts step has run; nothing stored yet"]))
+        from publish_batch import preview_state
+        preview_state(v)
 
     # --- decode each distinct content once
     info, blobs = {}, {}
@@ -2827,11 +3005,11 @@ def api(names=None):
                    "row.origins[列] 有 path、data_row，明确清除时值 None 且 cleared=True。",
         "metadata":"返回 (值字典,出处字典)。可传 register 行、(表路径,主键列,主键值) 或文本路径，优先级从高到低。"
                    "出处为 None 或含 path、label、line 或 data_row 的字典。v.evidence[-1]['fields'][键]['state'] 说明裁决。",
-        "table":"CSV、TSV、XLSX 行字典列表，strip=False 保留单元格空白。CSV/TSV 的 lines=True 返回 (物理起始行号, 行字典) 列表，从 1 计入开头注释、空行和多行引号。",
+        "table":"CSV、TSV、XLSX 行字典列表。CSV/TSV 用 strip=False 保留单元格空白和引号内原始换行。lines=True 返回 (物理起始行号, 行字典)，记录号则用 enumerate(rows,1)。",
         "finish":"回读输入、复制件和交付，写 result.json 与 _vault/。有实物错误则保存部分结果并报错。repair=True 仅在明确声明规则时重建确定性记录。"
                  "契约、日志和索引疑点在 audit.json 的 warnings，业务裁决由脚本负责。",
         "write":"相对目标，JSON 对象、JSONL 行列表、CSV/TSV 行字典列表或字符串。返回回读内容。",
-        "recover":"完整 SHA-256 找回，返回复制记录或 None 并登记。key=str 按字典序，containers=False 排除已展开的压缩外壳。",
+        "recover":"完整 SHA-256 找回，返回复制记录或 None 并登记。eligible 为有序候选路径列表，lost 为丢失路径的集合。key=str 改用字典序，containers=False 排除已展开的压缩外壳。",
         "copy":"原样复制与回读，返回 {op,src,dst,sha256,bytes}。实际记录在 v.ops，恢复时 op='restore'。",
     }
     entries = {"Vault":Vault, "resolve":resolve, "place":place, "digest":digest, "verify":verify}
